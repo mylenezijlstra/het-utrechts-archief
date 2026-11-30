@@ -7,7 +7,6 @@
 | **Adres:** Hamburgerstraat 28, 3512 NS Utrecht | **Offertenummer:** HUA-2026-OG900 |
 | **E-mail:** e.blom@hetutrechtsarchief.nl | **Geldigheid:** 30 dagen |
 
----
 
 ## 1. Aanleiding en Doel
 
@@ -15,7 +14,6 @@ In maart 2027 opent bij Het Utrechts Archief de tijdelijke tentoonstelling *'Ont
 1. Een **interactieve bezoekerswebapplicatie** rondom de historische bootopname uit 1929 (geoptimaliseerd voor een groot touch-digibord).
 2. Een **gebruiksvriendelijk PHP/MySQL-CMS** waarmee medewerkers van Het Utrechts Archief zonder technische kennis alle teksten, beelden en routepunten kunnen beheren.
 
----
 
 ## 2. Specificatie van de Werkzaamheden (Deliverables & Urenbegroting)
 
@@ -30,7 +28,6 @@ Het project wordt gerealiseerd op basis van een strakke inzet van **4 uur per we
 | **5. Oplevering & Jurypresentatie (Week 5)** | Definitieve installatie, CMS-korte handleiding, jurypresentatie in het auditorium van HUA (7 december 2026), beoordeling en reflectie. | 4,0 |
 | **Totaal begrote uren (5 weken × 4 uur)** | | **20,0 uur** |
 
----
 
 ## 3. Kostenbegroting
 
@@ -45,7 +42,6 @@ Onderstaande begroting toont de projectwaarde op basis van een standaard uurtari
 > [!NOTE]
 > *Eventuele externe infrastructurele kosten (zoals specifieke betaalde externe cloud API-keys of afwijkende hostinglicenties) vallen buiten deze scope. Voor de kaartweergave wordt een kosteloze en betrouwbare Leaflet/OpenStreetMap-oplossing toegepast.*
 
----
 
 ## 4. Planning & Oplevering (5-Weken Rooster)
 
@@ -56,16 +52,9 @@ Het project volgt het vastgestelde onderwijs- en projectrooster van 5 weken:
 - **Week 4: Afronden van de opdracht & voorbereiden eindpresentatie (4 uur):** Toegankelijkheidsaudit (WCAG 2.1 AA), responsive optimalisatie voor groot touch-digibord, bugfixing en repetitie.
 - **Week 5: Presentatie bij Het Utrechts Archief, beoordeling & evaluatie (4 uur):** Presentatie van het eindproduct voor de jury in het auditorium van Het Utrechts Archief (Hamburgerstraat 28, Utrecht) op **7 december 2026**, inclusief beoordeling, evaluatie en reflectie.
 
----
 
 ## 5. Randvoorwaarden & Afspraken
 
 1. **Aanlevering materiaal:** Het Utrechts Archief levert het videobestand (1929) en eventuele vectorbestanden van het logo tijdig aan.
 2. **Hostingomgeving:** De applicatie draait op een standaard webserver met **PHP 8.1+ en MySQL/MariaDB** (geen Node.js vereist).
 3. **Bronvermelding & Rechten:** Alle rechten op het archiefmateriaal blijven eigendom van Het Utrechts Archief; de applicatie bevat het HUA-logo en een colofon met vermelding van de makers.
-
----
-
-## 6. Ondertekening voor akkoord
-
-nvt

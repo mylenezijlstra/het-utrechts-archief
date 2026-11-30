@@ -19,12 +19,3 @@
 | **Week 5** (07-12-2026) | 5 | **Presentatie van de eindproducten bij Het Utrechts Archief, beoordelen, evaluatie en reflectie:**<br>• Presentatie en live demonstratie van het eindproduct voor de jury in het auditorium van Het Utrechts Archief (Hamburgerstraat 28, Utrecht).<br>• Bijwonen van de presentaties van medestudenten en beantwoorden van juryvragen.<br>• Beoordeling door de jury in ontvangst nemen.<br>• Projectevaluatie en persoonlijke reflectie op het leerproces. | Project succesvol afgerond en gepresenteerd; feedback van jury en HUA verwerkt in de eindreflectie. | **4,0** |
 | **Totaal gewerkte uren** | | **5 weken × 4 uur per week** | | **20,0 uur** |
 
----
-
-## Individuele Urenregistratie & Logboek Sjabloon
-
-```markdown
-| Datum | Week | Taak / Activiteit | Resultaat / Reflectie | Uren |
-| :--- | :---: | :--- | :--- | :---: |
-| | | | | |
-```

@@ -8,7 +8,6 @@ Dit Technisch Ontwerp (TO) beschrijft de technische architectuur, datastructuur,
 ### Overzicht van het document
 In dit document komen de systeemeisen, de applicatiearchitectuur, het datamodel (ERD), de gekozen technologieën (PHP/MySQL zonder Node.js), beveiligingsmaatregelen, functionele logica, UI/wireframes en de teststrategie aan bod.
 
----
 
 ## 2. Systeemeisen
 
@@ -23,7 +22,6 @@ De bezoekersapplicatie en het CMS zijn compatibel met de laatste versies van:
 - **Browsers:** Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge.
 - **Apparaten:** Groot touch-digibord (primair), desktop/laptop (CMS & beheer), tablet en smartphone (responsive).
 
----
 
 ## 3. Architectuur en Componenten
 
@@ -70,7 +68,6 @@ flowchart LR
 ### Database
 - Relationele MySQL-database (`hua_oudegracht`) met tabellen voor routepunten, meertalige content (NL/EN), gekoppelde archiefafbeeldingen, CMS-gebruikers en algemene applicatie-instellingen (zoals colofon- en startuitlegteksten).
 
----
 
 ## 4. Data Model
 
@@ -140,7 +137,6 @@ erDiagram
 - **`media_items`**: Bevat de historische archiefafbeeldingen per routepunt (`image_path` lokaal geüpload of gecachet, `archive_url` verwijzend naar `hetutrechtsarchief.nl/beeld/...`, onderschriften en verplichte `alt_text` voor toegankelijkheid).
 - **`settings`**: Key-value opslag voor bewerkbare algemene teksten zoals de start-pop-up uitleg en colofon-informatie.
 
----
 
 ## 5. Technologieën en Frameworks
 
@@ -153,7 +149,6 @@ erDiagram
 | **Database** | MySQL 8.0 / MariaDB | Opslag van routepunten, afbeeldingen, vertalingen en gebruikers. |
 | **CMS** | Zelfgebouwd lichtgewicht PHP CMS | Speciaal ontworpen voor niet-technische HUA-medewerkers: overzichtelijk dashboard, formulieren met directe preview en drag/drop-sortering. |
 
----
 
 ## 6. Beveiliging
 
@@ -169,7 +164,6 @@ erDiagram
   - Uitsluitend **PDO prepared statements** met gebonden parameters ter voorkoming van SQL-injectie.
   - Het database-account van de webapplicatie heeft alleen de noodzakelijke rechten (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) op de applicatiedatabase.
 
----
 
 ## 7. Functionaliteiten en Logica
 
@@ -207,7 +201,6 @@ sequenceDiagram
     Bezoeker->>Bezoeker: Synchroniseert video, kaart, mini-map en info
 ```
 
----
 
 ## 8. Gebruikersinterfaces (UI) en Wireframes
 
@@ -256,7 +249,6 @@ sequenceDiagram
 +-------------------+---------------------------------------------------------------+
 ```
 
----
 
 ## 9. Testplan
 

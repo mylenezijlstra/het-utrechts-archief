@@ -12,10 +12,9 @@
 | **Telefoon / Website** | 030 286 66 11 / [www.hetutrechtsarchief.nl](https://www.hetutrechtsarchief.nl) |
 | **Datum briefing** | 28-10-2026 (Week 1) |
 | **Datum en tijd van het gesprek** | Woensdag in Week 1 (klantbezoek Ellen Blom in de les) |
-| **Deelnemers & toelichting** | Ellen Blom (HUA), docent en aanwezige studenten/projectleden. *Let op: de auteur van deze debriefing was zelf niet fysiek aanwezig bij het gesprek; de verwerkte informatie en antwoorden zijn gebaseerd op de aantekeningen en uitwisseling van aanwezige project-/studiegenoten.* |
+| **Deelnemers & toelichting** | Ellen Blom (HUA), docent en aanwezige studenten/projectleden. *ik was zelf niet fysiek aanwezig bij het gesprek; de verwerkte informatie en antwoorden zijn gebaseerd op de aantekeningen en uitwisseling van aanwezige klasgenoten.* |
 | **Opleverdatum** | Maandag 7 december 2026 (Week 5: presentatie in het auditorium, Hamburgerstraat 28, Utrecht) |
 
----
 
 ## 2. De opdrachtgever & doel van het gesprek
 
@@ -23,7 +22,6 @@
 
 **Doel van het gesprek / de briefing:** Het afstemmen van de wensen, eisen, doelgroep, technische randvoorwaarden en het beschikbare bronmateriaal voor de ontwikkeling van een interactieve webapplicatie (en bijbehorend CMS) voor de tijdelijke tentoonstelling *'Ontmoet de Oudegracht'*.
 
----
 
 ## 3. Achtergrond & huidige situatie
 
@@ -31,7 +29,6 @@ In **maart 2027** opent bij Het Utrechts Archief de tijdelijke tentoonstelling *
 
 Het Utrechts Archief beschikt over een **historische filmopname uit 1929** vanaf een varende boot over de Oudegracht (traject Gaardbrug – Stadhuisbrug/Bezembrug) en over bijbehorende historische foto's en teksten uit het archief. Bezoekers moeten deze film op een aantrekkelijke, interactieve manier kunnen beleven in de tentoonstellingsruimte.
 
----
 
 ## 4. Opdrachtformulering (vraag van de klant)
 
@@ -59,14 +56,12 @@ Ontwikkel een **informatieve, interactieve webapplicatie** waarin de historische
 - **Toegankelijkheid:** Voldoen aan overheidsrichtlijnen ([rijksoverheid.nl/toegankelijkheid](https://www.rijksoverheid.nl/toegankelijkheid) / WCAG 2.1 niveau AA).
 - **Bronmateriaal:** Aangeleverd in `Bronmateriaal_en_info.pdf` (8 routepunten met historische teksten en directe links naar HUA-beeldbank).
 
----
 
 ## 5. Doelgroepomschrijving
 
 De doelgroep van de tentoonstelling is **'families'**, breed opgevat als bezoekers in verschillende samenstellingen van **leeftijd en achtergrond** (kinderen, ouders, grootouders, scholieren en geïnteresseerde stadsgenoten/toeristen).
 - **Implicaties voor ontwerp:** Laagdrempelige, intuïtieve bediening op oog- en handhoogte; heldere en beknopte teksten; visueel aantrekkelijk voor jong en oud; toegankelijk voor mensen met een visuele, auditieve of motorische beperking.
 
----
 
 ## 6. Doelstellingen & KPI's
 
@@ -77,7 +72,6 @@ De doelgroep van de tentoonstelling is **'families'**, breed opgevat als bezoeke
   - Zelfstandig beheerbaar door HUA-medewerkers via het CMS zonder technische hulp.
   - Positieve beoordeling op gebruiksvriendelijkheid (touch/digibord), huisstijlgetrouwheid en toegankelijkheid (WCAG 2.1 AA).
 
----
 
 ## 7. Mediakeuze / middelenmix
 
@@ -86,7 +80,6 @@ Gezien de fysieke tentoonstellingsomgeving (groot touch-digibord) en de rijke hi
 - **Rechts:** De interactieve kaart (Leaflet / Google Maps 3D-optie) met genummerde en aanklikbare routepunten langs de Oudegracht.
 - **Audio & Animatie:** Subtiele water-/boot- en klikgeluiden (met mute-knop en respect voor toegankelijkheid) en functionele transities die de aandacht trekken van voorbijlopende museumbezoekers (*attract-mode*).
 
----
 
 ## 8. Randvoorwaarden en bijzonderheden
 
@@ -99,7 +92,6 @@ Gezien de fysieke tentoonstellingsomgeving (groot touch-digibord) en de rijke hi
 - **Geografisch bereik:** Lokaal (Utrecht, Oudegracht), met optionele meertaligheid (NL/EN) voor internationale bezoekers.
 - **Budget & Tijdlijn:** Studentenproject binnen de periode **28-10-2026 t/m 07-12-2026**.
 
----
 
 ## 9. Aanvullingen, aandachtspunten en openstaande vragen
 
@@ -111,14 +103,11 @@ Tijdens het analyseren van de briefing en het bronmateriaal zijn enkele concrete
 5. **Google Maps 3D vs. historische/open kaart:** Google Maps 3D vereist een API-key (met mogelijke kosten bij hoog verbruik) en internetverbinding op het digibord. Als robuust en kosteloos alternatief kunnen wij ook een interactieve Leaflet/MapLibre-kaart of een historische kaartlaag inrichten, of Google Maps 3D als configureerbare optie opnemen.
 6. **Geluid op het digibord:** Wij adviseren een duidelijke volumeregeling/mute-knop en ondertiteling/visuele feedback zodat het geluid niet stoort in de tentoonstellingsruimte en voldoet aan toegankelijkheidsrichtlijnen.
 
----
 
 ## 10. Actiepunten en Follow-up plan (Rooster Week 1 t/m 5)
 
 De werkzaamheden en contactmomenten verlopen strikt volgens het 5-wekenrooster van het project:
 
-| Fase / Periode | Planning & Activiteiten | Betrokkenen |
-| :--- | :--- | :--- |
 | **Week 1** | **Voorbereiden van de opdracht**<br>• Maandag: Kick-off van het project.<br>• Filmopname 1929 in de les bekijken en gezamenlijk brainstormen over mogelijke uitwerkingen.<br>• Woensdag: Ellen Blom komt langs in de les voor toelichting en Q&A (aantekeningen ontvangen via medestudenten).<br>• Opstellen en afronden Debriefing, Plan van Aanpak, Technisch Ontwerp en Offerte. | Projectteam, medestudenten & Ellen Blom (HUA) |
 | **Week 2** | **Werken aan de opdracht**<br>• Realisatie van de technische basis: video-integratie, Leaflet-kaart, database-opzet (MySQL) en CMS-fundament (PHP). | Projectteam |
 | **Week 3** | **Werken aan de opdracht & testen**<br>• Contentintegratie (8 routepunten en archiefbeelden), audio/interactie, colofon/start-pop-up en eerste testronde (functioneel en touch). | Projectteam |

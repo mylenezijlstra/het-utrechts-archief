@@ -11,7 +11,6 @@ Het Utrechts Archief is hét geheugen van de stad en provincie Utrecht. In **maa
 ### Doelstelling
 Het realiseren van een toegankelijke, touch-vriendelijke webapplicatie en een eenvoudig te bedienen CMS waarmee bezoekers (families) de geschiedenis van de Oudegracht interactief kunnen ontdekken en medewerkers van Het Utrechts Archief zelfstandig content kunnen beheren.
 
----
 
 ## 2. Doelgroep
 
@@ -24,7 +23,6 @@ De primaire doelgroep bestaat uit **families**: bezoekers in wisselende samenste
   - Aantrekkelijke *attract-mode* om voorbijgangers op afstand te trekken.
   - Volledige digitale toegankelijkheid conform overheidsrichtlijnen (WCAG 2.1 AA).
 
----
 
 ## 3. Projectdoelen en Randvoorwaarden
 
@@ -41,7 +39,6 @@ De primaire doelgroep bestaat uit **families**: bezoekers in wisselende samenste
 - **Overheidstoegankelijkheid:** Richtlijnen van [rijksoverheid.nl/toegankelijkheid](https://www.rijksoverheid.nl/toegankelijkheid).
 - **Deadline:** Definitieve oplevering en jurypresentatie op **7 december 2026**.
 
----
 
 ## 4. Eisen en Wensen (MoSCoW)
 
@@ -63,7 +60,6 @@ De primaire doelgroep bestaat uit **families**: bezoekers in wisselende samenste
 - **Google Maps 3D-weergave** (of vergelijkbare 3D/satelliet-kaartlaag).
 - **Quiz of mini-game** voor families/kinderen als verdiepende interactie.
 
----
 
 ## 5. Projectaanpak en Werkmethode
 
@@ -73,33 +69,33 @@ Wij werken volgens de **SCRUM-methode** binnen het vastgestelde 5-wekenrooster (
 - **Sprint Planning & Review:** Wekelijkse planning conform het onderwijsrooster, met een duidelijke oplevering per week.
 - **Samenwerking & Informatie:** Aantekeningen van het klantgesprek met Ellen Blom (woensdag in Week 1) zijn direct verwerkt via medestudenten en gedeeld in het projectteam.
 
----
 
-## 6. Planning (Volgens het 5-Weken Rooster)
+## 6. Planning 
 
 Het project verloopt volgens het officiële curriculumrooster in 5 overzichtelijke projectweken:
 
-| Week | Fase | Activiteiten en Mijlpalen |
-| :---: | :--- | :--- |
-| **Week 1** | **Voorbereiden van de opdracht** | • **Maandag:** Kick-off van het project.<br>• Gezamenlijk bekijken van de 1929-film in de les en brainstormen over concepten en uitwerkingen.<br>• **Woensdag:** Ellen Blom (opdrachtgever) komt langs in de les voor toelichting en Q&A. Aantekeningen worden gedeeld met teamleden die niet aanwezig konden zijn.<br>• Opstellen van de projectdocumenten: Debriefing, Plan van Aanpak (PvA), Technisch Ontwerp (TO) en Offerte.<br>• Opzetten van versiebeheer (Git) en database-architectuur. |
-| **Week 2** | **Werken aan de opdracht** | • Realisatie van de frontend-basis: HUA-huisstijl, lay-out voor groot touch-digibord.<br>• Implementatie van de HTML5-videospeler voor de filmopname uit 1929.<br>• Inrichten van de interactieve kaart (Leaflet/MapLibre) en de live video-kaart-synchronisatie.<br>• Opzet van de MySQL-database (`hua_oudegracht`) en de PHP-backend/JSON-API. |
-| **Week 3** | **Werken aan de opdracht, testen** | • Bouw en beveiliging van het CMS voor HUA-medewerkers (inloggen, CRUD-beheer van routepunten).<br>• Koppeling en invoer van alle 8 routepunten en archiefbeelden uit `Bronmateriaal_en_info.pdf`.<br>• Implementatie van start-pop-up met uitleg, attract-mode, colofon-pop-up en subtiele audio-effecten.<br>• **Eerste testronde:** Functionele testen, cross-browser testen en touch-bediening. |
-| **Week 4** | **Afronden van de opdracht, voorbereiden van eindpresentatie** | • Verfijnen van de gebruikerservaring, animaties en meertaligheid (NL/EN).<br>• Uitvoeren van de toegankelijkheidsaudit (WCAG 2.1 AA / rijksoverheid.nl/toegankelijkheid).<br>• Beveiligingstesten (SQLi, XSS, CSRF) en laatste bugfixing.<br>• Opstellen van de CMS-gebruikershandleiding.<br>• Voorbereiden en repeteren van de eindpresentatie voor de jury. |
-| **Week 5** | **Presentatie van de eindproducten bij Het Utrechts Archief, beoordelen, evaluatie en reflectie** | • **Maandag 7 december 2026:** Presentatie van het eindproduct (webapplicatie + CMS) aan de jury in het auditorium van Het Utrechts Archief (Hamburgerstraat 28, Utrecht) in het bijzijn van alle studenten en Ellen Blom.<br>• Beoordeling van de applicaties door de jury.<br>• Evaluatie en projectreflectie binnen het team en met de opleiding. |
+Week 1: voorbereiden van de opdracht - maandag: kick-off project, woensdag: Ellen Blom komt langs om vragen te beantwoorden
 
----
+Op woensdag komt de opdrachtgever langs voor een toelichting op de opdracht. 
+Daarvoor bekijken we samen de film in de les en brainstormen we over mogelijke uitwerkingen voor de opdracht. 
+
+Week 2: werken aan de opdracht
+
+Week 3: werken aan de opdracht, testen
+
+Week 4: afronden van de opdracht, voorbereiden van eindpresentatie
+
+Week 5: presentatie van de eindproducten bij Het Utrechts Archief, beoordelen, evaluatie en reflectie
 
 ## 7. Taken en Rollen
 
 | Rol | Verantwoordelijkheid |
-| :--- | :--- |
 | **Product Owner** | Bewaakt de visie van Het Utrechts Archief, prioriteert de backlog en onderhoudt contact met Ellen Blom. |
 | **Scrum Master** | Faciliteert stand-ups, reviews en retrospectives, en lost blokkades binnen het team op. |
 | **Frontend Developer(s)** | Bouwt de bezoekersapplicatie (HTML/CSS/JS), HUA-huisstijl, video-kaart-synchronisatie, mini-map, animaties, audio en touch/WCAG-optimalisatie. |
 | **Backend / CMS Developer(s)** | Ontwerpt en bouwt de MySQL-database, PHP REST/JSON-endpoints, het beveiligde CMS en inputvalidatie/beveiliging. |
 | **UX/UI Designer & Content/QA** | Ontwerpt wireframes, selecteert/optimaliseert archiefafbeeldingen, voert gebruikersonderzoek en het testplan uit. |
 
----
 
 ## 8. Risicoanalyse
 
@@ -111,7 +107,6 @@ Het project verloopt volgens het officiële curriculumrooster in 5 overzichtelij
 | **Scope creep (te veel wensen zoals quiz + meertaligheid)** | Hoog | Hoog | Strikte MoSCoW-prioritering: eerst alle Must-haves afronden (Sprint 1–3), daarna wensen oppakken in Sprint 4. |
 | **Touch-bediening op digibord wijkt af van desktop** | Gemiddeld | Hoog | Vroegtijdig testen op groot aanraakscherm, ruime touch-targets gebruiken en geen hover-afhankelijke UI bouwen. |
 
----
 
 ## 9. Test- en Opleverplan
 
