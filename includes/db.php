@@ -120,13 +120,13 @@ function initDatabase(PDO $pdo) {
     $stmt->execute(['colofon', $colofonNL, $colofonEN]);
     $stmt->execute(['intro', $introNL, $introEN]);
 
-    // 4. Seed Route Points from Bronmateriaal Oudegracht
+    // 4. Seed Route Points from Bronmateriaal Oudegracht (gesynchroniseerd op de 03:02 video)
     $points = [
         [
             'code' => '1',
             'sort_order' => 1,
             'start' => 0,
-            'end' => 14,
+            'end' => 24,
             'lat' => 52.08985,
             'lng' => 5.12153,
             'is_bridge' => 1,
@@ -142,8 +142,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '1a',
             'sort_order' => 2,
-            'start' => 14,
-            'end' => 26,
+            'start' => 24,
+            'end' => 46,
             'lat' => 52.09025,
             'lng' => 5.12110,
             'is_bridge' => 0,
@@ -158,8 +158,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '1b',
             'sort_order' => 3,
-            'start' => 26,
-            'end' => 38,
+            'start' => 46,
+            'end' => 68,
             'lat' => 52.09050,
             'lng' => 5.12075,
             'is_bridge' => 0,
@@ -174,8 +174,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '1c',
             'sort_order' => 4,
-            'start' => 38,
-            'end' => 52,
+            'start' => 68,
+            'end' => 92,
             'lat' => 52.09085,
             'lng' => 5.12030,
             'is_bridge' => 0,
@@ -192,8 +192,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '2',
             'sort_order' => 5,
-            'start' => 52,
-            'end' => 68,
+            'start' => 92,
+            'end' => 120,
             'lat' => 52.09115,
             'lng' => 5.11995,
             'is_bridge' => 1,
@@ -210,8 +210,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '2a',
             'sort_order' => 6,
-            'start' => 68,
-            'end' => 80,
+            'start' => 120,
+            'end' => 142,
             'lat' => 52.09160,
             'lng' => 5.11945,
             'is_bridge' => 0,
@@ -226,8 +226,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '3',
             'sort_order' => 7,
-            'start' => 80,
-            'end' => 92,
+            'start' => 142,
+            'end' => 162,
             'lat' => 52.09195,
             'lng' => 5.11910,
             'is_bridge' => 1,
@@ -244,8 +244,8 @@ function initDatabase(PDO $pdo) {
         [
             'code' => '5',
             'sort_order' => 8,
-            'start' => 92,
-            'end' => 105,
+            'start' => 162,
+            'end' => 182,
             'lat' => 52.09240,
             'lng' => 5.11865,
             'is_bridge' => 1,

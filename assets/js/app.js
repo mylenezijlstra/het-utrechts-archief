@@ -9,7 +9,8 @@ class HuaApp {
         this.map = null;
         this.idleTimer = null;
         this.isAttractMode = false;
-        this.totalDuration = 105; // 01:45
+        this.totalDuration = 182; // 03:02 video
+        this.isScrubbing = false;
     }
 
     async init() {
@@ -97,17 +98,34 @@ class HuaApp {
     setupVideoEvents() {
         if (!this.video) return;
 
+        // Track whether metadata is loaded so seekToPoint can work
+        this.videoReady = false;
+
         this.video.addEventListener('loadedmetadata', () => {
-            if (this.video.duration && !isNaN(this.video.duration)) {
+            this.videoReady = true;
+            if (this.video.duration && !isNaN(this.video.duration) && this.video.duration > 0) {
                 this.totalDuration = this.video.duration;
                 this.setupScrubberMarkers();
+                this.updateScrubber(this.video.currentTime);
+            }
+            // Apply any pending seek
+            if (this._pendingSeek !== undefined) {
+                this.video.currentTime = this._pendingSeek;
+                this._pendingSeek = undefined;
             }
         });
 
+        this.video.addEventListener('canplay', () => {
+            this.videoReady = true;
+        });
+
         this.video.addEventListener('timeupdate', () => {
+            if (this.isScrubbing) return;
             const curTime = this.video.currentTime;
             this.updateScrubber(curTime);
-            this.map.updateBoatProgress(curTime, this.totalDuration);
+            if (this.map) {
+                this.map.updateBoatProgress(curTime, this.totalDuration);
+            }
 
             // Find current active point based on start & end time
             const activePt = this.points.find(p => curTime >= p.video_start_sec && curTime < p.video_end_sec);
@@ -116,24 +134,86 @@ class HuaApp {
             }
         });
 
-        this.video.addEventListener('ended', () => {
-            document.getElementById('play-icon').textContent = '▶';
-        });
+        const playSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+        const pauseSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 
+        const setPlayState = (isPlaying) => {
+            const icon = document.getElementById('play-icon');
+            const btn = document.getElementById('btn-play');
+            if (icon) icon.innerHTML = isPlaying ? pauseSvg : playSvg;
+            if (btn) btn.setAttribute('aria-label', isPlaying ? 'Pauzeren' : 'Afspelen');
+        };
+
+        this.video.addEventListener('play', () => setPlayState(true));
+        this.video.addEventListener('pause', () => setPlayState(false));
+        this.video.addEventListener('ended', () => setPlayState(false));
+
+        // Click & Drag Scrubbing on timeline
+        const scrubberContainer = document.getElementById('scrubber-container');
         const scrubberTrack = document.getElementById('scrubber-track');
-        if (scrubberTrack) {
-            scrubberTrack.addEventListener('click', (e) => {
-                const rect = scrubberTrack.getBoundingClientRect();
-                const clickX = e.clientX - rect.left;
-                const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-                this.video.currentTime = ratio * this.totalDuration;
+
+        const getScrubTime = (e) => {
+            const targetTrack = scrubberTrack || scrubberContainer;
+            const rect = targetTrack.getBoundingClientRect();
+            let clientX = e.clientX;
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+            }
+            if (clientX === undefined) return null;
+            const clickX = clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+            return ratio * this.totalDuration;
+        };
+
+        const applyScrub = (targetTime) => {
+            if (targetTime === null) return;
+            this.video.currentTime = targetTime;
+            this.updateScrubber(targetTime);
+            if (this.map) {
+                this.map.updateBoatProgress(targetTime, this.totalDuration);
+            }
+        };
+
+        if (scrubberContainer) {
+            scrubberContainer.addEventListener('mousedown', (e) => {
+                e.stopPropagation();
+                this.isScrubbing = true;
                 window.huaSound.playClick();
+                applyScrub(getScrubTime(e));
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (this.isScrubbing) {
+                    applyScrub(getScrubTime(e));
+                }
+            });
+
+            window.addEventListener('mouseup', () => {
+                this.isScrubbing = false;
+            });
+
+            // Non-passive so we can stopPropagation and prevent video-card swipe gesture
+            scrubberContainer.addEventListener('touchstart', (e) => {
+                e.stopPropagation();
+                this.isScrubbing = true;
+                window.huaSound.playClick();
+                applyScrub(getScrubTime(e));
+            }, { passive: false });
+
+            window.addEventListener('touchmove', (e) => {
+                if (this.isScrubbing) {
+                    applyScrub(getScrubTime(e));
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchend', () => {
+                this.isScrubbing = false;
             });
         }
     }
 
     updateScrubber(curTime) {
-        const pct = (curTime / this.totalDuration) * 100;
+        const pct = Math.max(0, Math.min(100, (curTime / this.totalDuration) * 100));
         const fill = document.getElementById('scrubber-fill');
         const miniFill = document.getElementById('minimap-line-progress');
         const timeDisplay = document.getElementById('time-display');
@@ -165,15 +245,17 @@ class HuaApp {
         if (descEl) descEl.textContent = desc;
         if (badgeEl) {
             badgeEl.textContent = point.is_bridge ? (this.currentLang === 'nl' ? 'Historische Brug' : 'Historic Bridge') : (this.currentLang === 'nl' ? 'Werven & Handel' : 'Wharf & Trade');
-            badgeEl.style.backgroundColor = point.is_bridge ? 'var(--hua-gold)' : 'var(--hua-purple)';
-            badgeEl.style.color = point.is_bridge ? 'var(--hua-purple)' : '#ffffff';
+            badgeEl.style.backgroundColor = point.is_bridge ? 'var(--hua-red)' : 'var(--hua-teal-dark)';
+            badgeEl.style.color = '#ffffff';
         }
 
         // Update Photos Gallery
         this.renderGallery(point.images);
 
         // Update Map Marker Highlight
-        this.map.highlightPoint(point.id);
+        if (this.map) {
+            this.map.highlightPoint(point.id);
+        }
 
         // Update Minimap Active State
         document.querySelectorAll('.minimap-node').forEach(node => node.classList.remove('active'));
@@ -247,18 +329,51 @@ class HuaApp {
     }
 
     seekToPoint(pointId) {
-        const pt = this.points.find(p => p.id === pointId);
-        if (pt && this.video) {
-            this.video.currentTime = pt.video_start_sec;
-            if (this.video.paused) {
-                this.togglePlay();
-            }
+        const pt = this.points.find(p => p.id == pointId);
+        if (!pt || !this.video) return;
+
+        const targetSec = Number(pt.video_start_sec);
+
+        // Update UI immediately regardless of video state
+        this.updateActivePoint(pt, true);
+        this.updateScrubber(targetSec);
+        if (this.map) {
+            this.map.updateBoatProgress(targetSec, this.totalDuration);
         }
+
+        const doSeek = () => {
+            this.video.currentTime = targetSec;
+            this.video.play().catch(() => {});
+        };
+
+        // If video metadata not loaded yet, store pending seek and start load
+        if (this.video.readyState < 1) {
+            this._pendingSeek = targetSec;
+            this.video.load();
+            this.video.addEventListener('loadedmetadata', doSeek, { once: true });
+        } else {
+            doSeek();
+        }
+    }
+
+    seekRelative(seconds) {
+        if (!this.video) return;
+        const newTime = Math.max(0, Math.min(this.totalDuration, this.video.currentTime + seconds));
+        this.video.currentTime = newTime;
+        this.updateScrubber(newTime);
+        if (this.map) {
+            this.map.updateBoatProgress(newTime, this.totalDuration);
+        }
+        // Start playing after a seek if video was paused
+        if (this.video.paused) {
+            this.video.play().catch(() => {});
+        }
+        window.huaSound.playClick();
     }
 
     skipPoint(direction) {
         if (!this.currentPoint || this.points.length === 0) return;
-        const curIdx = this.points.findIndex(p => p.id === this.currentPoint.id);
+        const curIdx = this.points.findIndex(p => p.id == this.currentPoint.id);
         const nextIdx = Math.max(0, Math.min(this.points.length - 1, curIdx + direction));
         this.seekToPoint(this.points[nextIdx].id);
         window.huaSound.playClick();
@@ -267,13 +382,10 @@ class HuaApp {
     togglePlay() {
         if (!this.video) return;
         window.huaSound.init();
-        const icon = document.getElementById('play-icon');
         if (this.video.paused) {
-            this.video.play();
-            if (icon) icon.textContent = '⏸';
+            this.video.play().catch(() => {});
         } else {
             this.video.pause();
-            if (icon) icon.textContent = '▶';
         }
     }
 
@@ -283,23 +395,39 @@ class HuaApp {
 
         let touchStartX = 0;
         let touchStartTime = 0;
+        let gestureActive = false;
 
         card.addEventListener('touchstart', (e) => {
             this.resetIdleTimer();
+            // Ignore if the touch started on the controls bar or scrubber
+            const target = e.target;
+            if (target.closest('.video-controls-bar')) return;
+
             if (e.touches.length === 1) {
                 touchStartX = e.touches[0].clientX;
-                touchStartTime = this.video.currentTime;
+                touchStartTime = this.video ? this.video.currentTime : 0;
+                gestureActive = true;
             }
         }, { passive: true });
 
         card.addEventListener('touchmove', (e) => {
             this.resetIdleTimer();
-            if (e.touches.length === 1) {
-                const diffX = e.touches[0].clientX - touchStartX;
-                // 10px swipe = 1 second scrub
-                const seekTo = Math.max(0, Math.min(this.totalDuration, touchStartTime + (diffX / 10)));
+            if (!gestureActive || e.touches.length !== 1) return;
+            if (e.target.closest('.video-controls-bar')) return;
+
+            const diffX = e.touches[0].clientX - touchStartX;
+            // Require at least 10px horizontal move before seeking (avoids accidental scrubs)
+            if (Math.abs(diffX) < 10) return;
+
+            if (this.video) {
+                const seekTo = Math.max(0, Math.min(this.totalDuration, touchStartTime + (diffX / 8)));
                 this.video.currentTime = seekTo;
+                this.updateScrubber(seekTo);
             }
+        }, { passive: true });
+
+        card.addEventListener('touchend', () => {
+            gestureActive = false;
         }, { passive: true });
     }
 
@@ -312,23 +440,17 @@ class HuaApp {
             });
         }
 
-        // Previous / Next Buttons
-        const btnPrev = document.getElementById('btn-prev');
-        const btnNext = document.getElementById('btn-next');
-        if (btnPrev) btnPrev.addEventListener('click', () => this.skipPoint(-1));
-        if (btnNext) btnNext.addEventListener('click', () => this.skipPoint(1));
-
-        // Audio Toggle
+        // Audio Toggle (No emoji)
         const btnAudio = document.getElementById('btn-audio');
         if (btnAudio) {
             btnAudio.addEventListener('click', () => {
                 const unmuted = window.huaSound.toggleMute();
-                btnAudio.textContent = unmuted ? '🔊 Geluid: Aan' : '🔇 Geluid: Uit';
+                btnAudio.textContent = unmuted ? 'Geluid: Aan' : 'Geluid: Uit';
                 btnAudio.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
             });
         }
 
-        // Language Switcher
+        // Language Switcher (No emoji)
         const btnLang = document.getElementById('btn-lang');
         if (btnLang) {
             btnLang.addEventListener('click', () => {
@@ -337,7 +459,7 @@ class HuaApp {
             });
         }
 
-        // Contrast Switcher
+        // Contrast Switcher (No emoji)
         const btnContrast = document.getElementById('btn-contrast');
         if (btnContrast) {
             btnContrast.addEventListener('click', () => {
@@ -350,7 +472,7 @@ class HuaApp {
 
         // Map Mode Switcher (Street / Satellite 3D)
         document.querySelectorAll('.btn-map-mode').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', () => {
                 document.querySelectorAll('.btn-map-mode').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const mode = btn.dataset.mode;
@@ -410,7 +532,7 @@ class HuaApp {
         this.currentLang = lang;
         const btnLang = document.getElementById('btn-lang');
         if (btnLang) {
-            btnLang.textContent = lang === 'nl' ? '🌐 Taal: NL' : '🌐 Lang: EN';
+            btnLang.textContent = lang === 'nl' ? 'Taal: NL' : 'Lang: EN';
         }
 
         // Update labels
@@ -457,7 +579,6 @@ class HuaApp {
         const banner = document.getElementById('attract-banner');
         if (banner) banner.classList.add('visible');
 
-        // Loop the video silently
         if (this.video && this.video.paused) {
             this.video.muted = true;
             this.video.play().catch(() => {});

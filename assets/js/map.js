@@ -28,15 +28,16 @@ class HuaCanalMap {
         // Add zoom control at bottom-right for clean digibord look
         L.control.zoom({ position: 'bottomright' }).addTo(this.map);
 
-        // Tile layer 1: Clear, crisp CartoDB Positron (perfect for historical museum contrast)
-        const streetLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        // Tile layer 1: OpenStreetMap standard tiles (100% gratis, open en GEEN API key nodig)
+        const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             maxZoom: 19
         }).addTo(this.map);
 
-        // Tile layer 2: High-resolution Aerial/Satellite (3D / Aerial perspective)
+        // Tile layer 2: Hoge-resolutie Luchtfoto / Satelliet (Esri World Imagery, GEEN API key nodig)
         const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics'
+            attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics',
+            maxZoom: 19
         });
 
         this.baseLayers = {
@@ -47,11 +48,11 @@ class HuaCanalMap {
         // Canal route coordinates
         this.routeCoords = this.pointsData.map(p => [p.latitude, p.longitude]);
 
-        // Draw canal route line (Utrecht water path)
+        // Draw canal route line (HUA teal)
         this.canalPolyline = L.polyline(this.routeCoords, {
-            color: '#008899', // HUA teal
+            color: '#237870',
             weight: 6,
-            opacity: 0.75,
+            opacity: 0.8,
             dashArray: '4, 8',
             lineCap: 'round'
         }).addTo(this.map);
@@ -76,12 +77,9 @@ class HuaCanalMap {
             const marker = L.marker([p.latitude, p.longitude], { icon: icon }).addTo(this.map);
 
             marker.bindPopup(`
-                <div style="font-family: Arial; padding: 4px;">
-                    <strong style="color: #010044; font-size: 14px;">${p.title_nl}</strong><br>
-                    <span style="font-size: 12px; color: #666;">Tijd in video: ${this.formatTime(p.video_start_sec)}</span><br>
-                    <button style="margin-top: 6px; background: #B2910A; color: #fff; border:none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%;" onclick="window.huaApp.seekToPoint(${p.id})">
-                        ⚓ Vaar hierheen
-                    </button>
+                <div style="font-family: 'Segoe UI', Arial, sans-serif; padding: 4px;">
+                    <strong style="color: #237870; font-size: 14px;">${p.title_nl}</strong><br>
+                    <span style="font-size: 12px; color: #555;">Tijd in video: ${this.formatTime(p.video_start_sec)}</span>
                 </div>
             `);
 
@@ -94,8 +92,16 @@ class HuaCanalMap {
             this.markers[p.id] = marker;
         });
 
-        // Sailing boat icon representing current video position
-        const boatHtml = `<div class="boat-marker" role="img" aria-label="Huidige vaarpositie">⛵</div>`;
+        // Boot symbool voor actuele vaarpositie op de gracht (geen emoji)
+        const boatHtml = `
+            <div class="boat-marker" role="img" aria-label="Huidige vaarpositie">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" fill="#237870" stroke="#D92B1E" stroke-width="3" />
+                    <path d="M8 20C9 23 23 23 24 20H8Z" fill="#ffffff"/>
+                    <path d="M15 8V18M15 9L21 13.5H15" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        `;
         const boatIcon = L.divIcon({
             className: 'hua-boat-wrapper',
             html: boatHtml,

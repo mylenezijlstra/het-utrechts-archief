@@ -1,22 +1,21 @@
-/* assets/css/style.css - HUA Huisstijl & Digibord Styling */
+/* assets/css/style.css - HUA Website Stijl (hetutrechtsarchief.nl) & Digibord */
 :root {
-    /* HUA Official Colors (Huisstijlmanual 2008) */
-    --hua-purple: #010044;        /* Pantone 5255 - RGB 1/0/68 */
-    --hua-purple-light: #1a1a6b;
-    --hua-gold: #B2910A;          /* Pantone 457 (Groenbeige) - RGB 178/145/10 */
-    --hua-gold-light: #d6b228;
-    --hua-red: #EE2D27;           /* Pantone 485 - RGB 238/45/39 */
-    --hua-teal: #008899;          /* Pantone 3145 - RGB 0/136/153 */
-    --hua-bg: #f5f4ef;            /* Lichte neutrale achtergrond */
+    --hua-teal: #237870;          /* Primair HUA Groen-Teal */
+    --hua-teal-dark: #1a5c56;
+    --hua-red: #D92B1E;           /* Primair HUA Rood */
+    --hua-red-dark: #b52217;
+    --hua-purple: #237870;        /* Alias voor compatibiliteit */
+    --hua-gold: #D92B1E;          /* Accentkleur -> HUA Rood */
+    --hua-bg: #f7f7f5;            /* Lichte neutrale achtergrond zoals hetutrechtsarchief.nl */
     --hua-card-bg: #ffffff;
-    --hua-text: #1d1d1f;
+    --hua-text: #111111;
     --hua-text-muted: #555555;
-    --hua-border: #e0ded5;
+    --hua-border: #e2e2df;
     --hua-focus: #ffbf47;
-    --hua-shadow: 0 8px 24px rgba(1, 0, 68, 0.12);
-    --hua-radius: 10px;
-    --font-heading: 'Berthold Akzidenz Grotesk', Arial, Helvetica, sans-serif;
-    --font-body: Arial, Helvetica, sans-serif;
+    --hua-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --hua-radius: 2px;            /* Strakke, moderne museumstijl */
+    --font-heading: 'Segoe UI', Arial, Helvetica, sans-serif;
+    --font-body: 'Segoe UI', Arial, Helvetica, sans-serif;
 }
 
 /* High Contrast Mode for WCAG 2.1 AA */
@@ -26,8 +25,10 @@ body.high-contrast {
     --hua-text: #ffffff;
     --hua-text-muted: #e0e0e0;
     --hua-border: #ffffff;
+    --hua-teal: #000000;
+    --hua-red: #ffd700;
     --hua-gold: #ffd700;
-    --hua-purple: #000033;
+    --hua-purple: #000000;
 }
 
 * {
@@ -49,51 +50,71 @@ body {
     user-select: none;
 }
 
-/* Header & HUA Branding */
+/* Header - Witte balk zoals hetutrechtsarchief.nl */
 .hua-header {
-    background-color: var(--hua-purple);
-    color: #ffffff;
-    padding: 12px 24px;
+    background-color: #ffffff;
+    color: var(--hua-text);
+    padding: 12px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--hua-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
+body.high-contrast .hua-header {
+    background-color: #000000;
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
 .hua-brand {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     text-decoration: none;
+    color: var(--hua-text);
+}
+
+body.high-contrast .hua-brand {
     color: #ffffff;
 }
 
 .hua-brand-logo {
-    height: 48px;
-    width: auto;
+    height: 58px;
+    width: 58px;
     display: block;
+    flex-shrink: 0;
 }
 
 .hua-title-group h1 {
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: -0.2px;
     margin-bottom: 2px;
+    color: var(--hua-text);
 }
 
 .hua-title-group p {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--hua-teal);
+    font-weight: 600;
+}
+
+body.high-contrast .hua-title-group h1,
+body.high-contrast .hua-title-group p {
+    color: #ffffff;
 }
 
 .hua-header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 /* Touch-optimized Buttons (min 48x48px target) */
@@ -102,16 +123,16 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    min-width: 48px;
-    padding: 10px 18px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 16px;
     font-family: var(--font-heading);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
     border-radius: var(--hua-radius);
     border: none;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     text-decoration: none;
 }
 
@@ -121,47 +142,46 @@ body {
 }
 
 .btn-header {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: #ffffff;
+    color: var(--hua-text);
+    border: 1px solid var(--hua-border);
 }
 
 .btn-header:hover, .btn-header:active {
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: var(--hua-teal);
     color: #ffffff;
-    transform: translateY(-1px);
+    border-color: var(--hua-teal);
+}
+
+body.high-contrast .btn-header {
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid #ffffff;
 }
 
 .btn-primary {
-    background-color: var(--hua-gold);
+    background-color: var(--hua-red);
     color: #ffffff;
 }
 
 .btn-primary:hover, .btn-primary:active {
-    background-color: var(--hua-gold-light);
-    color: var(--hua-purple);
+    background-color: var(--hua-red-dark);
+    color: #ffffff;
 }
 
 .btn-secondary {
-    background-color: var(--hua-purple);
+    background-color: var(--hua-teal);
     color: #ffffff;
 }
 
 .btn-secondary:hover, .btn-secondary:active {
-    background-color: var(--hua-purple-light);
+    background-color: var(--hua-teal-dark);
 }
 
-/* Diagonal Strip Divider */
+/* Subtiele HUA scheidingslijn */
 .hua-diagonal-strip {
-    background-color: var(--hua-gold);
-    color: var(--hua-purple);
-    font-weight: 900;
-    font-size: 0.85rem;
-    letter-spacing: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    padding: 3px 0;
-    text-align: center;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hua-teal) 0%, var(--hua-teal) 72%, var(--hua-red) 72%, var(--hua-red) 100%);
 }
 
 /* Main App Layout (Split Screen) */
@@ -169,8 +189,8 @@ body {
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    padding: 20px 24px;
+    gap: 24px;
+    padding: 24px 28px;
     max-width: 1920px;
     margin: 0 auto;
     width: 100%;
@@ -186,7 +206,7 @@ body {
 .left-panel {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .video-card {
@@ -214,23 +234,21 @@ body {
     position: absolute;
     top: 14px;
     left: 14px;
-    background: rgba(1, 0, 68, 0.85);
+    background: var(--hua-teal);
     color: #ffffff;
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: var(--hua-radius);
     font-size: 0.85rem;
-    font-weight: bold;
+    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 8px;
-    backdrop-filter: blur(4px);
     z-index: 5;
-    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .video-overlay-badge .pulse-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     background-color: var(--hua-red);
     border-radius: 50%;
     animation: pulse 1.5s infinite;
@@ -268,7 +286,7 @@ body {
     width: 100%;
     height: 8px;
     background: rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
+    border-radius: 2px;
     position: relative;
     overflow: hidden;
 }
@@ -279,7 +297,7 @@ body {
     left: 0;
     height: 100%;
     width: 0%;
-    background: var(--hua-gold);
+    background: var(--hua-red);
     transition: width 0.1s linear;
 }
 
@@ -317,23 +335,45 @@ body {
 
 .btn-video-ctrl {
     background: rgba(255, 255, 255, 0.2);
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     color: #ffffff;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
+    min-width: 44px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: var(--hua-radius);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
+    user-select: none;
 }
 
 .btn-video-ctrl:hover, .btn-video-ctrl:active {
-    background: var(--hua-gold);
-    color: var(--hua-purple);
-    transform: scale(1.08);
+    background: var(--hua-red-dark);
+    color: #ffffff;
+    border-color: var(--hua-red-dark);
+    transform: scale(1.05);
+}
+
+.btn-video-ctrl.btn-video-play {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--hua-red);
+    color: #ffffff;
+    border-color: var(--hua-red);
+}
+
+.play-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
 }
 
 .time-display {
@@ -343,32 +383,40 @@ body {
     color: #ffffff;
 }
 
-/* Info Card (Live Point Details) */
+/* Info Card (Live Point Details) - Teal banner header zoals hetutrechtsarchief.nl */
 .info-card {
     background-color: var(--hua-card-bg);
     border-radius: var(--hua-radius);
-    padding: 24px;
+    padding: 0;
     box-shadow: var(--hua-shadow);
     border: 1px solid var(--hua-border);
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    overflow: hidden;
     transition: all 0.3s ease;
 }
 
 .info-card-header {
+    background-color: var(--hua-teal);
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 2px solid var(--hua-gold);
-    padding-bottom: 12px;
+    padding: 16px 24px;
+    gap: 12px;
 }
 
 .info-card-header h2 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
-    color: var(--hua-purple);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+body.high-contrast .info-card-header {
+    background-color: #000000;
+    border-bottom: 2px solid #ffffff;
 }
 
 body.high-contrast .info-card-header h2 {
@@ -376,25 +424,32 @@ body.high-contrast .info-card-header h2 {
 }
 
 .point-badge {
-    background-color: var(--hua-purple);
+    background-color: var(--hua-red);
     color: #ffffff;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: var(--hua-radius);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .info-card-description {
-    font-size: 1.05rem;
+    font-size: 1.03rem;
     color: var(--hua-text);
-    line-height: 1.6;
+    line-height: 1.65;
+    padding: 20px 24px 0 24px;
 }
 
 /* Archival Image Gallery */
+.gallery-section {
+    padding: 16px 24px 24px 24px;
+}
+
 .gallery-section h3 {
-    font-size: 1rem;
-    color: var(--hua-text-muted);
-    margin-bottom: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--hua-teal);
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -409,7 +464,7 @@ body.high-contrast .info-card-header h2 {
 .gallery-thumb {
     position: relative;
     aspect-ratio: 4 / 3;
-    border-radius: 6px;
+    border-radius: var(--hua-radius);
     overflow: hidden;
     cursor: pointer;
     border: 2px solid transparent;
@@ -418,7 +473,7 @@ body.high-contrast .info-card-header h2 {
 }
 
 .gallery-thumb:hover, .gallery-thumb:focus-visible {
-    border-color: var(--hua-gold);
+    border-color: var(--hua-red);
     transform: scale(1.03);
 }
 
@@ -434,10 +489,10 @@ body.high-contrast .info-card-header h2 {
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.78);
     color: #ffffff;
     font-size: 0.72rem;
-    padding: 4px 6px;
+    padding: 5px 7px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -464,19 +519,19 @@ body.high-contrast .info-card-header h2 {
 }
 
 .map-header {
-    background-color: #ffffff;
-    padding: 12px 16px;
+    background-color: var(--hua-teal);
+    color: #ffffff;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--hua-border);
     z-index: 400;
 }
 
 .map-title {
-    font-weight: bold;
-    color: var(--hua-purple);
-    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -489,18 +544,19 @@ body.high-contrast .info-card-header h2 {
 
 .btn-map-mode {
     padding: 6px 12px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    border-radius: 4px;
-    border: 1px solid var(--hua-border);
-    background: #f0f0f0;
+    border-radius: var(--hua-radius);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
     cursor: pointer;
 }
 
 .btn-map-mode.active {
-    background: var(--hua-purple);
+    background: var(--hua-red);
     color: #ffffff;
-    border-color: var(--hua-purple);
+    border-color: var(--hua-red);
 }
 
 #canal-map {
@@ -512,7 +568,7 @@ body.high-contrast .info-card-header h2 {
 
 /* Custom Leaflet Markers */
 .hua-map-marker {
-    background-color: var(--hua-purple);
+    background-color: var(--hua-teal);
     color: #ffffff;
     border: 2px solid #ffffff;
     border-radius: 50%;
@@ -523,21 +579,21 @@ body.high-contrast .info-card-header h2 {
     justify-content: center;
     font-weight: bold;
     font-size: 0.85rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
     cursor: pointer;
     transition: all 0.25s ease;
 }
 
 .hua-map-marker.bridge-marker {
-    background-color: var(--hua-gold);
-    color: var(--hua-purple);
+    background-color: #111111;
+    color: #ffffff;
 }
 
 .hua-map-marker.active-marker {
     background-color: var(--hua-red);
     color: #ffffff;
     transform: scale(1.35);
-    box-shadow: 0 0 0 6px rgba(238, 45, 39, 0.4);
+    box-shadow: 0 0 0 6px rgba(217, 43, 30, 0.35);
     z-index: 999 !important;
 }
 
@@ -550,10 +606,10 @@ body.high-contrast .info-card-header h2 {
 
 /* Bottom Mini-Map / Canal Route Navigator */
 .bottom-minimap-bar {
-    background-color: var(--hua-purple);
+    background-color: var(--hua-teal);
     color: #ffffff;
-    padding: 14px 24px;
-    border-top: 3px solid var(--hua-gold);
+    padding: 14px 28px;
+    border-top: 3px solid var(--hua-red);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -562,9 +618,9 @@ body.high-contrast .info-card-header h2 {
 
 .minimap-title {
     font-size: 0.85rem;
-    font-weight: bold;
-    color: var(--hua-gold);
-    letter-spacing: 1px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     display: flex;
     align-items: center;
@@ -585,8 +641,8 @@ body.high-contrast .info-card-header h2 {
     right: 20px;
     top: 50%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
     transform: translateY(-50%);
     z-index: 1;
 }
@@ -597,8 +653,8 @@ body.high-contrast .info-card-header h2 {
     top: 0;
     height: 100%;
     width: 0%;
-    background: var(--hua-gold);
-    border-radius: 3px;
+    background: var(--hua-red);
+    border-radius: 2px;
     transition: width 0.2s ease;
 }
 
@@ -633,28 +689,29 @@ body.high-contrast .info-card-header h2 {
     height: 28px;
     border-radius: 50%;
     background: #ffffff;
-    color: var(--hua-purple);
+    color: var(--hua-teal);
     font-weight: bold;
     font-size: 0.8rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px solid var(--hua-purple);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    border: 3px solid var(--hua-teal-dark);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
     transition: all 0.2s;
 }
 
 .minimap-node.active .minimap-node-circle {
-    background: var(--hua-gold);
-    color: var(--hua-purple);
+    background: var(--hua-red);
+    color: #ffffff;
+    border-color: #ffffff;
     transform: scale(1.25);
-    box-shadow: 0 0 0 4px rgba(178, 145, 10, 0.5);
+    box-shadow: 0 0 0 4px rgba(217, 43, 30, 0.45);
 }
 
 .minimap-node-label {
     font-size: 0.75rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.9);
     max-width: 90px;
     text-align: center;
     white-space: nowrap;
@@ -663,15 +720,16 @@ body.high-contrast .info-card-header h2 {
 }
 
 .minimap-node.active .minimap-node-label {
-    color: var(--hua-gold);
-    font-weight: bold;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: underline;
 }
 
 /* Modals & Dialogs (WCAG Accessible) */
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(1, 0, 68, 0.7);
+    background-color: rgba(17, 17, 17, 0.72);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -696,8 +754,8 @@ body.high-contrast .info-card-header h2 {
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    border: 2px solid var(--hua-gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    border-top: 4px solid var(--hua-red);
     transform: translateY(20px);
     transition: transform 0.25s ease;
 }
@@ -711,9 +769,9 @@ body.high-contrast .info-card-header h2 {
 }
 
 .modal-header {
-    background-color: var(--hua-purple);
+    background-color: var(--hua-teal);
     color: #ffffff;
-    padding: 18px 24px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -721,7 +779,7 @@ body.high-contrast .info-card-header h2 {
 
 .modal-header h2 {
     font-family: var(--font-heading);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -759,17 +817,17 @@ body.high-contrast .info-card-header h2 {
 /* Attract Mode Banner */
 .attract-banner {
     position: fixed;
-    bottom: 90px;
+    bottom: 95px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--hua-purple);
+    background: var(--hua-red);
     color: #ffffff;
-    border: 2px solid var(--hua-gold);
+    border: 2px solid #ffffff;
     padding: 14px 28px;
-    border-radius: 40px;
-    font-size: 1.15rem;
-    font-weight: bold;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: var(--hua-radius);
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     z-index: 1500;
     display: none;
     align-items: center;
@@ -796,7 +854,7 @@ body.high-contrast .info-card-header h2 {
 .lightbox-img-wrap img {
     max-width: 100%;
     max-height: 65vh;
-    border-radius: 6px;
+    border-radius: var(--hua-radius);
     box-shadow: var(--hua-shadow);
 }
 

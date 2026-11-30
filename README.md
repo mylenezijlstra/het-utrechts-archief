@@ -4,7 +4,7 @@ Interactieve webapplicatie en Content Management Systeem (CMS) voor **Het Utrech
 
 ---
 
-## 🏛️ Inhoud & Functies
+## Inhoud & Functies
 
 ### 1. Bezoekersapplicatie (`index.php`)
 - **Historische bootopname 1929:** De filmopname vanaf een varende boot over de Oudegracht (traject Gaardbrug t/m Stadhuisbrug) vormt het kloppend hart van de ervaring.
@@ -29,7 +29,7 @@ Interactieve webapplicatie en Content Management Systeem (CMS) voor **Het Utrech
 
 ---
 
-## 🚀 Installatie & Starten
+## Installatie & Starten
 
 De applicatie draait op standaard **PHP (8.0+)** en vereist **geen Node.js**. De SQLite-database wordt bij de eerste start automatisch aangemaakt en direct gevuld met alle 8 historische locaties, teksten en archieffoto's.
 
@@ -50,7 +50,7 @@ Open vervolgens uw browser op:
 
 ---
 
-## 📁 Projectstructuur
+## Projectstructuur
 
 ```
 het-utrechts-archief/
@@ -94,7 +94,7 @@ het-utrechts-archief/
 
 ---
 
-## 👥 Colofon & Credits
+## Colofon & Credits
 
 - **Opdrachtgever:** Het Utrechts Archief (HUA)
 - **Begeleider / Educator:** Ellen Blom (`e.blom@hetutrechtsarchief.nl`)

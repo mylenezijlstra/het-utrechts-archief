@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <span style="font-size: 1.1rem; font-weight: bold; margin-left: 8px;">CMS Beheeromgeving</span>
         </a>
         <a href="../index.php" class="btn-admin btn-admin-header">
-            ⬅️ Terug naar website
+            Terug naar website
         </a>
     </header>
 
@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div style="margin-top: 24px;">
                     <button type="submit" class="btn-admin btn-admin-primary" style="width: 100%; justify-content: center; padding: 12px; font-size: 1rem;">
-                        🔐 Inloggen
+                        Inloggen
                     </button>
                 </div>
             </form>

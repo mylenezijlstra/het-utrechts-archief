@@ -29,30 +29,27 @@ function verifyCsrfToken($token) {
     return !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], (string)$token);
 }
 
-function renderHuaLogoSvg($variant = 'positive') {
-    // Renders the official HUA logo using authentic branding from HUA_huisstijlmanual digitaal_2.pdf
-    // Pantone 5255 purple: #010044, White: #ffffff
-    $isWhite = ($variant === 'white' || $variant === 'diapositief');
-    $fill = $isWhite ? '#ffffff' : '#010044';
-    $slashFill = $isWhite ? '#ffffff' : '#010044';
+function renderHuaLogoSvg($variant = 'square') {
+    // Renders the HUA square red logo matching https://hetutrechtsarchief.nl/
+    $isOutline = ($variant === 'white' || $variant === 'diapositief');
+    $bg = $isOutline ? '#D92B1E' : '#D92B1E';
 
     return <<<SVG
-<svg class="hua-brand-logo hua-logo-{$variant}" viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Het Utrechts Archief">
-    <g fill="{$fill}" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif" font-weight="900" font-style="italic">
-        <text x="0" y="24" font-size="24" letter-spacing="2">HET</text>
-        <text x="65" y="24" font-size="22" font-weight="400" fill="{$slashFill}" letter-spacing="1">//////////</text>
-        
-        <text x="0" y="50" font-size="24" letter-spacing="2">UTRECHTS</text>
-        
-        <text x="0" y="74" font-size="24" letter-spacing="2">ARCHIEF</text>
-        <text x="135" y="74" font-size="22" font-weight="400" fill="{$slashFill}" letter-spacing="1">//</text>
-
-        <text x="0" y="93" font-size="18" font-weight="400" fill="{$slashFill}" letter-spacing="2">////////////////</text>
+<svg class="hua-brand-logo hua-logo-{$variant}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Het Utrechts Archief">
+    <rect width="120" height="120" fill="{$bg}"/>
+    <g fill="#ffffff" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif" font-weight="700" font-style="italic">
+        <text x="10" y="27" font-size="16" letter-spacing="1">HET</text>
+        <text x="48" y="27" font-size="15" font-weight="400" letter-spacing="1.2">/////////</text>
+        <text x="10" y="48" font-size="16" letter-spacing="1">UTRECHTS</text>
+        <text x="10" y="69" font-size="16" letter-spacing="1">ARCHIEF</text>
+        <text x="92" y="69" font-size="15" font-weight="400" letter-spacing="1">//</text>
+        <text x="10" y="90" font-size="15" font-weight="400" letter-spacing="1.4">/////////////</text>
+        <text x="10" y="108" font-size="15" font-weight="400" letter-spacing="1.4">/////////////</text>
     </g>
 </svg>
 SVG;
 }
 
 function renderDiagonalDivider() {
-    return '<div class="hua-diagonal-strip" aria-hidden="true">/ / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / /</div>';
+    return '<div class="hua-diagonal-strip" aria-hidden="true"></div>';
 }

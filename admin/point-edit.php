@@ -166,7 +166,51 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $isEdit ? 'Routepunt Bewerken' : 'Nieuw Routepunt' ?> – CMS Het Utrechts Archief</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" href="../assets/css/admin.css">
+    <style>
+        .edit-map-wrap {
+            width: 100%;
+            height: 340px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--hua-border, #ddd);
+            margin-top: 8px;
+        }
+        #edit-point-map {
+            width: 100%;
+            height: 100%;
+        }
+        .edit-marker-pin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 13px;
+            background: #EE2D27;
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            cursor: grab;
+        }
+        .ref-marker-pin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 11px;
+            background: rgba(1, 0, 68, 0.55);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+    </style>
 </head>
 <body>
 
@@ -178,13 +222,13 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
 
         <div class="admin-nav">
             <a href="index.php" class="btn-admin btn-admin-header">
-                ⬅️ Overzicht Routepunten
+                Overzicht Routepunten
             </a>
             <a href="../index.php" target="_blank" class="btn-admin btn-admin-header">
-                👁️ Bekijk Website
+                Bekijk Website
             </a>
             <a href="logout.php" class="btn-admin btn-admin-danger">
-                🚪 Uitloggen
+                Uitloggen
             </a>
         </div>
     </header>
@@ -201,7 +245,7 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
 
             <?php if (isset($_GET['msg']) && $_GET['msg'] === 'saved'): ?>
                 <div class="alert alert-success">
-                    ✅ De wijzigingen zijn succesvol opgeslagen!
+                    De wijzigingen zijn succesvol opgeslagen!
                 </div>
             <?php endif; ?>
 
@@ -273,15 +317,28 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                         <input type="text" id="longitude" name="longitude" class="form-control" value="<?= (float)$point['longitude'] ?>">
                     </div>
 
+                    <div class="form-group form-full">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <label style="margin-bottom: 0;">Locatie op de kaart (sleep de rode markering naar de juiste plek)</label>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" class="btn-admin btn-admin-primary edit-layer-btn" data-layer="street" style="padding: 4px 10px; font-size: 0.8rem;">Kaart</button>
+                                <button type="button" class="btn-admin btn-admin-secondary edit-layer-btn" data-layer="satellite" style="padding: 4px 10px; font-size: 0.8rem;">Luchtfoto</button>
+                            </div>
+                        </div>
+                        <div class="edit-map-wrap">
+                            <div id="edit-point-map"></div>
+                        </div>
+                    </div>
+
                     <!-- Checkboxes -->
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 10px;">
                         <input type="checkbox" id="is_bridge" name="is_bridge" value="1" <?= $point['is_bridge'] ? 'checked' : '' ?> style="width: 20px; height: 20px;">
-                        <label for="is_bridge" style="cursor: pointer;">🌉 Dit punt is een historische brug (krijgt gouden marker en brugbadge)</label>
+                        <label for="is_bridge" style="cursor: pointer;">Dit punt is een historische brug (krijgt gouden marker en brugbadge)</label>
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 10px;">
                         <input type="checkbox" id="is_active" name="is_active" value="1" <?= $point['is_active'] ? 'checked' : '' ?> style="width: 20px; height: 20px;">
-                        <label for="is_active" style="cursor: pointer;">✅ Zichtbaar in bezoekersapplicatie (Actief)</label>
+                        <label for="is_active" style="cursor: pointer;">Zichtbaar in bezoekersapplicatie (Actief)</label>
                     </div>
 
                 </div>
@@ -301,12 +358,12 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                                         <strong><?= e($item['caption_nl'] ?: basename($item['image_path'])) ?></strong><br>
                                         <span style="color: #666; font-size: 0.8rem;">Alt: <?= e($item['alt_text_nl']) ?></span><br>
                                         <?php if ($item['archive_url']): ?>
-                                            <a href="<?= e($item['archive_url']) ?>" target="_blank" rel="noopener" style="color: var(--hua-purple); font-size: 0.78rem;">🔗 HUA Beeldbank</a>
+                                            <a href="<?= e($item['archive_url']) ?>" target="_blank" rel="noopener" style="color: var(--hua-purple); font-size: 0.78rem;">Bekijk in HUA Beeldbank</a>
                                         <?php endif; ?>
                                     </div>
                                     <div style="padding: 8px 12px; background: #eee; text-align: right;">
                                         <button type="submit" name="delete_media_id" value="<?= (int)$item['id'] ?>" class="btn-admin btn-admin-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="return confirm('Afbeelding ontkoppelen van dit routepunt?');">
-                                            🗑️ Verwijder foto
+                                            Verwijder foto
                                         </button>
                                     </div>
                                 </div>
@@ -315,7 +372,7 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
 
                         <!-- Foto Toevoegen -->
                         <div style="background: #f7f6f2; border: 1px dashed var(--hua-gold); border-radius: var(--hua-radius); padding: 18px;">
-                            <h4 style="color: var(--hua-purple); margin-bottom: 10px;">➕ Extra Archieffoto Koppelen</h4>
+                            <h4 style="color: var(--hua-purple); margin-bottom: 10px;">Extra Archieffoto Koppelen</h4>
                             <div class="form-grid">
                                 <div class="form-group">
                                     <label>Kies een gedownloade HUA archieffoto</label>
@@ -347,13 +404,105 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                 <div class="form-actions">
                     <a href="index.php" class="btn-admin btn-admin-secondary">Annuleren</a>
                     <button type="submit" class="btn-admin btn-admin-primary">
-                        💾 Wijzigingen Opslaan
+                        Wijzigingen Opslaan
+                    </button>
                     </button>
                 </div>
             </form>
         </div>
 
     </main>
+
+    <?php
+    $otherStmt = $db->prepare("SELECT id, code, latitude, longitude FROM route_points WHERE id != :id ORDER BY sort_order ASC");
+    $otherStmt->execute(['id' => $id]);
+    $otherPoints = $otherStmt->fetchAll();
+    ?>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const latInput = document.getElementById('latitude');
+        const lngInput = document.getElementById('longitude');
+        const startLat = parseFloat(latInput.value) || 52.0912;
+        const startLng = parseFloat(lngInput.value) || 5.1200;
+
+        const map = L.map('edit-point-map', {
+            center: [startLat, startLng],
+            zoom: 17,
+            minZoom: 14,
+            maxZoom: 19
+        });
+
+        const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 19
+        });
+
+        document.querySelectorAll('.edit-layer-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.edit-layer-btn').forEach(b => {
+                    b.classList.remove('btn-admin-primary');
+                    b.classList.add('btn-admin-secondary');
+                });
+                btn.classList.remove('btn-admin-secondary');
+                btn.classList.add('btn-admin-primary');
+                if (btn.dataset.layer === 'satellite') {
+                    map.removeLayer(streetLayer);
+                    map.addLayer(satelliteLayer);
+                } else {
+                    map.removeLayer(satelliteLayer);
+                    map.addLayer(streetLayer);
+                }
+            });
+        });
+
+        const otherPoints = <?= json_encode($otherPoints) ?>;
+        otherPoints.forEach(p => {
+            L.marker([parseFloat(p.latitude), parseFloat(p.longitude)], {
+                icon: L.divIcon({
+                    className: '',
+                    html: `<div class="ref-marker-pin">${p.code}</div>`,
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12]
+                }),
+                interactive: false
+            }).addTo(map);
+        });
+
+        const codeLabel = <?= json_encode($point['code'] ?: '+') ?>;
+        const marker = L.marker([startLat, startLng], {
+            draggable: true,
+            zIndexOffset: 500,
+            icon: L.divIcon({
+                className: '',
+                html: `<div class="edit-marker-pin">${codeLabel}</div>`,
+                iconSize: [34, 34],
+                iconAnchor: [17, 17]
+            })
+        }).addTo(map);
+
+        marker.on('drag', (e) => {
+            const pos = e.target.getLatLng();
+            latInput.value = pos.lat.toFixed(6);
+            lngInput.value = pos.lng.toFixed(6);
+        });
+
+        const syncMarkerFromInputs = () => {
+            const lat = parseFloat(latInput.value);
+            const lng = parseFloat(lngInput.value);
+            if (!isNaN(lat) && !isNaN(lng)) {
+                marker.setLatLng([lat, lng]);
+                map.panTo([lat, lng]);
+            }
+        };
+        latInput.addEventListener('change', syncMarkerFromInputs);
+        lngInput.addEventListener('change', syncMarkerFromInputs);
+    });
+    </script>
 
 </body>
 </html>

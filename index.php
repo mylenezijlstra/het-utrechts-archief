@@ -26,7 +26,7 @@ $db = getDB();
 </head>
 <body>
 
-    <!-- Header met HUA Branding & Toegankelijke Knoppen -->
+    <!-- Header met HUA Branding & Toegankelijke Knoppen (geen emojis) -->
     <header class="hua-header" role="banner">
         <a href="index.php" class="hua-brand" aria-label="Het Utrechts Archief Home">
             <?= renderHuaLogoSvg('white') ?>
@@ -38,27 +38,27 @@ $db = getDB();
 
         <div class="hua-header-actions" role="toolbar" aria-label="Applicatie instellingen en informatie">
             <button id="btn-colofon" class="btn-touch btn-header" aria-haspopup="dialog" aria-label="Informatie en makers van deze applicatie">
-                ℹ️ <span data-i18n-nl="Over & Colofon" data-i18n-en="About & Colophon">Over & Colofon</span>
+                <span data-i18n-nl="Over & Colofon" data-i18n-en="About & Colophon">Over & Colofon</span>
             </button>
 
             <button id="btn-quiz" class="btn-touch btn-header" aria-haspopup="dialog" aria-label="Familie Quiz over de Oudegracht">
-                🎯 <span data-i18n-nl="Familie Quiz" data-i18n-en="Family Quiz">Familie Quiz</span>
+                <span data-i18n-nl="Familie Quiz" data-i18n-en="Family Quiz">Familie Quiz</span>
             </button>
 
             <button id="btn-audio" class="btn-touch btn-header" aria-pressed="false" aria-label="Schakel omgevingsgeluid in of uit">
-                🔇 <span data-i18n-nl="Geluid: Uit" data-i18n-en="Sound: Off">Geluid: Uit</span>
+                <span data-i18n-nl="Geluid: Uit" data-i18n-en="Sound: Off">Geluid: Uit</span>
             </button>
 
             <button id="btn-lang" class="btn-touch btn-header" aria-label="Wissel van taal tussen Nederlands en Engels">
-                🌐 <span>Taal: NL</span>
+                <span>Taal: NL</span>
             </button>
 
             <button id="btn-contrast" class="btn-touch btn-header" aria-pressed="false" aria-label="Schakel hoog contrast modus in voor betere leesbaarheid">
-                👁️ <span data-i18n-nl="Contrast" data-i18n-en="Contrast">Contrast</span>
+                <span data-i18n-nl="Hoog Contrast" data-i18n-en="High Contrast">Hoog Contrast</span>
             </button>
 
             <a href="admin/" class="btn-touch btn-header" title="Beheeromgeving voor medewerkers">
-                ⚙️ <span data-i18n-nl="Beheer (CMS)" data-i18n-en="CMS Admin">Beheer (CMS)</span>
+                <span data-i18n-nl="Beheer (CMS)" data-i18n-en="CMS Admin">Beheer (CMS)</span>
             </a>
         </div>
     </header>
@@ -72,7 +72,7 @@ $db = getDB();
         <!-- Linker Paneel: 1929 Videospeler & Live Archiefinfo -->
         <section class="left-panel" aria-label="Historische video en archiefbronnen">
             
-            <!-- Videokaart met Touch Scrubber -->
+            <!-- Videokaart met Touch Scrubber en HTTP 206 Partial Content Streaming -->
             <div class="video-card" id="video-card">
                 <div class="video-overlay-badge">
                     <span class="pulse-dot" aria-hidden="true"></span>
@@ -80,30 +80,19 @@ $db = getDB();
                 </div>
 
                 <video id="hua-video" class="video-element" playsinline preload="auto">
-                    <source src="assets/videos/videowebsite.mp4" type="video/mp4">
+                    <source src="video.php" type="video/mp4">
                     <p>Uw browser ondersteunt deze HTML5 video niet. Bezoek Het Utrechts Archief om de filmopname te bekijken.</p>
                 </video>
 
-                <!-- Touch & Bedieningsbalk -->
+                <!-- Bedieningsbalk (alleen Play/Pauze) -->
                 <div class="video-controls-bar">
-                    <div class="scrubber-container" id="scrubber-container" title="Klik of sleep om door de film te spoelen">
-                        <div class="scrubber-track" id="scrubber-track">
-                            <div class="scrubber-fill" id="scrubber-fill"></div>
-                            <div class="scrubber-markers" id="scrubber-markers"></div>
-                        </div>
-                    </div>
-
                     <div class="video-buttons-row">
                         <div class="controls-left">
-                            <button id="btn-prev" class="btn-video-ctrl" aria-label="Vaar naar vorig punt" title="Vorig punt">⏮</button>
-                            <button id="btn-play" class="btn-video-ctrl" aria-label="Afspelen of pauzeren" title="Afspelen / Pauze">
-                                <span id="play-icon">▶</span>
+                            <button id="btn-play" class="btn-video-ctrl btn-video-play" aria-label="Afspelen" title="Afspelen / Pauze">
+                                <span id="play-icon" class="play-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
                             </button>
-                            <button id="btn-next" class="btn-video-ctrl" aria-label="Vaar naar volgend punt" title="Volgend punt">⏭</button>
-                        </div>
-
-                        <div class="controls-right">
-                            <span class="time-display" id="time-display">0:00 / 1:45</span>
                         </div>
                     </div>
                 </div>
@@ -122,7 +111,6 @@ $db = getDB();
 
                 <div class="gallery-section">
                     <h3>
-                        <span>🖼️</span> 
                         <span data-i18n-nl="Foto's uit Het Utrechts Archief (klik voor vergroting):" data-i18n-en="Photos from Utrecht Archives (click to enlarge):">Foto's uit Het Utrechts Archief (klik voor vergroting):</span>
                     </h3>
                     <div class="gallery-grid" id="gallery-grid">
@@ -138,8 +126,7 @@ $db = getDB();
             <div class="map-card">
                 <div class="map-header">
                     <div class="map-title">
-                        <span>🗺️</span> 
-                        <span data-i18n-nl="Vaarroute Oudegracht (Gaardbrug ➔ Stadhuisbrug)" data-i18n-en="Boat Route Oudegracht (Gaardbrug ➔ Stadhuisbrug)">Vaarroute Oudegracht (Gaardbrug ➔ Stadhuisbrug)</span>
+                        <span data-i18n-nl="Vaarroute Oudegracht (Gaardbrug naar Stadhuisbrug)" data-i18n-en="Boat Route Oudegracht (Gaardbrug to Stadhuisbrug)">Vaarroute Oudegracht (Gaardbrug naar Stadhuisbrug)</span>
                     </div>
                     <div class="map-mode-toggle" role="group" aria-label="Kaartstijl selecteren">
                         <button class="btn-map-mode active" data-mode="street" data-i18n-nl="Kaart" data-i18n-en="Map">Kaart</button>
@@ -156,10 +143,10 @@ $db = getDB();
     <!-- Onderste Mini-Map / Vaarroute Tijdlijn Indicator -->
     <nav class="bottom-minimap-bar" aria-label="Mini-map navigatie langs de Oudegracht">
         <div class="minimap-title">
-            <span data-i18n-nl="⚓ Route langs de Oudegracht • Tik op een locatie om er direct naartoe te varen" data-i18n-en="⚓ Oudegracht Route • Tap a location to sail directly to it">
-                ⚓ Route langs de Oudegracht • Tik op een locatie om er direct naartoe te varen
+            <span data-i18n-nl="Route langs de Oudegracht • Tik op een locatie om er direct naartoe te varen" data-i18n-en="Oudegracht Route • Tap a location to sail directly to it">
+                Route langs de Oudegracht • Tik op een locatie om er direct naartoe te varen
             </span>
-            <span style="font-size: 0.75rem; opacity: 0.85;">1929 Filmroute</span>
+            <span style="font-size: 0.75rem; opacity: 0.85;">1929 Filmroute (Gaardbrug - Stadhuisbrug)</span>
         </div>
 
         <div class="minimap-track-container">
@@ -174,9 +161,8 @@ $db = getDB();
 
     <!-- Attract Mode Banner (voor museumpasanten) -->
     <div class="attract-banner" id="attract-banner" role="status" aria-live="assertive">
-        <span>👋</span>
-        <span data-i18n-nl="Raak het scherm aan om zelf over de Oudegracht te varen!" data-i18n-en="Touch the screen to explore Utrecht's Oudegracht!">
-            Raak het scherm aan om zelf over de Oudegracht te varen!
+        <span data-i18n-nl="Raak het scherm aan om zelf over de Oudegracht te varen" data-i18n-en="Touch the screen to explore Utrecht's Oudegracht">
+            Raak het scherm aan om zelf over de Oudegracht te varen
         </span>
     </div>
 
@@ -184,7 +170,7 @@ $db = getDB();
     <div class="modal-backdrop" id="modal-start" role="dialog" aria-modal="true" aria-labelledby="start-title">
         <div class="modal-box">
             <div class="modal-header">
-                <h2 id="start-title">⛵ <span data-i18n-nl="Welkom bij Ontmoet de Oudegracht" data-i18n-en="Welcome to Meet the Oudegracht">Welkom bij Ontmoet de Oudegracht</span></h2>
+                <h2 id="start-title"><span data-i18n-nl="Welkom bij Ontmoet de Oudegracht" data-i18n-en="Welcome to Meet the Oudegracht">Welkom bij Ontmoet de Oudegracht</span></h2>
                 <button class="btn-close-modal" data-close-modal aria-label="Sluit uitleg venster">&times;</button>
             </div>
             <div class="modal-body">
@@ -192,18 +178,18 @@ $db = getDB();
                 <p data-i18n-nl="Stap aan boord van deze unieke filmopname uit 1929. Terwijl de boot over de gracht vaart, ontdek je hoe de bruggen, werven en werfkelders er bijna een eeuw geleden uitzagen." data-i18n-en="Step aboard this unique 1929 film recording. As the boat sails along the canal, discover what the bridges, wharves and cellars looked like nearly a century ago.">
                     Stap aan boord van deze unieke filmopname uit 1929. Terwijl de boot over de gracht vaart, ontdek je hoe de bruggen, werven en werfkelders er bijna een eeuw geleden uitzagen.
                 </p>
-                <div style="background: rgba(178, 145, 10, 0.15); border-left: 4px solid var(--hua-gold); padding: 12px; border-radius: 4px; margin-bottom: 14px;">
-                    <strong>💡 <span data-i18n-nl="Hoe werkt het?" data-i18n-en="How does it work?">Hoe werkt het?</span></strong>
+                <div style="background: rgba(178, 145, 10, 0.15); border-left: 4px solid var(--hua-gold); padding: 14px; border-radius: 4px; margin-bottom: 14px;">
+                    <strong><span data-i18n-nl="Hoe werkt het?" data-i18n-en="How does it work?">Hoe werkt het?</span></strong>
                     <ul style="margin-left: 20px; margin-top: 6px;">
                         <li data-i18n-nl="Tik op de kaart of de mini-map onderaan om direct naar een brug of markt te varen." data-i18n-en="Tap on the map or bottom mini-map to sail directly to a bridge or market.">Tik op de kaart of de mini-map onderaan om direct naar een brug of markt te varen.</li>
-                        <li data-i18n-nl="Sleep over de video met je vinger om door de tijd te spoelen." data-i18n-en="Drag horizontally across the video with your finger to scrub through time.">Sleep over de video met je vinger om door de tijd te spoelen.</li>
+                        <li data-i18n-nl="Gebruik de knoppen of sleep over de tijdbalk om vooruit of achteruit te spoelen." data-i18n-en="Use the controls or drag across the scrubber to scrub forward or backward.">Gebruik de knoppen of sleep over de tijdbalk om vooruit of achteruit te spoelen.</li>
                         <li data-i18n-nl="Tik op een archieffoto om deze in groot formaat te bewonderen." data-i18n-en="Tap any archival photo to view it in high resolution.">Tik op een archieffoto om deze in groot formaat te bewonderen.</li>
                     </ul>
                 </div>
             </div>
             <div class="modal-footer">
                 <button class="btn-touch btn-primary" data-close-modal>
-                    🚢 <span data-i18n-nl="Start de Rondvaart" data-i18n-en="Start Boat Tour">Start de Rondvaart</span>
+                    <span data-i18n-nl="Start de Rondvaart" data-i18n-en="Start Boat Tour">Start de Rondvaart</span>
                 </button>
             </div>
         </div>
@@ -213,7 +199,7 @@ $db = getDB();
     <div class="modal-backdrop" id="modal-colofon" role="dialog" aria-modal="true" aria-labelledby="colofon-title">
         <div class="modal-box modal-large">
             <div class="modal-header">
-                <h2 id="colofon-title">ℹ️ <span data-i18n-nl="Colofon & Over Het Utrechts Archief" data-i18n-en="Colophon & About Utrecht Archives">Colofon & Over Het Utrechts Archief</span></h2>
+                <h2 id="colofon-title"><span data-i18n-nl="Colofon & Over Het Utrechts Archief" data-i18n-en="Colophon & About Utrecht Archives">Colofon & Over Het Utrechts Archief</span></h2>
                 <button class="btn-close-modal" data-close-modal aria-label="Sluit colofon venster">&times;</button>
             </div>
             <div class="modal-body">
@@ -247,7 +233,7 @@ $db = getDB();
                         <h4 style="color: var(--hua-gold); font-size: 1.05rem; margin-bottom: 6px;">Makers van de Applicatie</h4>
                         <p style="font-size: 0.9rem;">
                             Ontwikkeld en ontworpen door:<br>
-                            <strong>Mylène Zijlstra</strong> & <strong>Iris Govaard</strong><br>
+                            <strong>Mylène Zijlstra</strong><br>
                             Opleiding: <strong>Grafisch Lyceum Utrecht</strong><br>
                             Projectperiode: Oktober – December 2026
                         </p>
@@ -271,7 +257,7 @@ $db = getDB();
     <div class="modal-backdrop" id="modal-quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
         <div class="modal-box">
             <div class="modal-header">
-                <h2 id="quiz-title">🎯 <span data-i18n-nl="Oudegracht Familie Quiz!" data-i18n-en="Oudegracht Family Quiz!">Oudegracht Familie Quiz!</span></h2>
+                <h2 id="quiz-title"><span data-i18n-nl="Oudegracht Familie Quiz" data-i18n-en="Oudegracht Family Quiz">Oudegracht Familie Quiz</span></h2>
                 <button class="btn-close-modal" data-close-modal aria-label="Sluit quiz venster">&times;</button>
             </div>
             <div class="modal-body" id="quiz-body">
@@ -317,7 +303,7 @@ $db = getDB();
     <div class="modal-backdrop" id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
         <div class="modal-box modal-large" style="background: #111; color: #fff;">
             <div class="modal-header" style="background: #000; border-bottom: 1px solid #333;">
-                <h2>🖼️ <span data-i18n-nl="Historische Beeldbank Utrechts Archief" data-i18n-en="Utrecht Archives Historical Image">Historische Beeldbank</span></h2>
+                <h2><span data-i18n-nl="Historische Beeldbank Utrechts Archief" data-i18n-en="Utrecht Archives Historical Image">Historische Beeldbank</span></h2>
                 <button class="btn-close-modal" data-close-modal aria-label="Sluit afbeelding">&times;</button>
             </div>
             <div class="modal-body" style="padding: 16px;">
@@ -326,8 +312,8 @@ $db = getDB();
                 </div>
                 <div class="lightbox-meta">
                     <p id="lightbox-caption" style="font-weight: bold; font-size: 1.05rem; margin-bottom: 8px;"></p>
-                    <a id="lightbox-archivelink" href="#" target="_blank" rel="noopener" class="btn-touch btn-header" style="font-size: 0.85rem; padding: 6px 14px; background: var(--hua-gold); color: var(--hua-purple);">
-                        🔗 <span data-i18n-nl="Bekijk origineel in beeldbank HUA" data-i18n-en="View original in Utrecht Archives">Bekijk origineel in beeldbank HUA</span>
+                    <a id="lightbox-archivelink" href="#" target="_blank" rel="noopener" class="btn-touch btn-header" style="font-size: 0.85rem; padding: 8px 16px; background: var(--hua-gold); color: var(--hua-purple); font-weight: bold;">
+                        <span data-i18n-nl="Bekijk origineel in beeldbank HUA" data-i18n-en="View original in Utrecht Archives">Bekijk origineel in beeldbank HUA</span>
                     </a>
                 </div>
             </div>
@@ -335,7 +321,7 @@ $db = getDB();
     </div>
 
     <script>
-    // Simple inline interactive quiz handler for families
+    // Inline interactieve quiz voor families
     function handleQuizAnswer(qNum, isCorrect, btn) {
         window.huaSound.init();
         const feedback = document.getElementById(`quiz-feedback-${qNum}`);
@@ -343,7 +329,7 @@ $db = getDB();
         if (isCorrect) {
             window.huaSound.playArrival();
             feedback.style.color = '#008899';
-            feedback.innerHTML = '🎉 <strong>Helemaal goed!</strong> Uitstekend speurwerk!';
+            feedback.innerHTML = '<strong>Helemaal goed!</strong> Uitstekend speurwerk!';
             btn.style.background = '#d4edda';
             btn.style.borderColor = '#28a745';
             setTimeout(() => {
@@ -356,7 +342,7 @@ $db = getDB();
         } else {
             window.huaSound.playClick();
             feedback.style.color = '#EE2D27';
-            feedback.innerHTML = '❌ <em>Helaas, probeer het nog eens!</em>';
+            feedback.innerHTML = '<em>Helaas, probeer het nog eens!</em>';
             btn.style.background = '#f8d7da';
         }
     }
