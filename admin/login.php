@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="login-wrap">
         <div class="login-card">
             <div class="login-logo">
-                <div style="width: 180px; margin: 0 auto 12px;">
+                <div style="width: 64px; height: 64px; margin: 0 auto 12px;">
                     <?= renderHuaLogoSvg('positive') ?>
                 </div>
                 <h1 style="color: var(--hua-purple); font-size: 1.3rem;">Inloggen Beheersysteem</h1>

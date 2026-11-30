@@ -50,13 +50,13 @@ while ($row = $stmt->fetch()) {
 
         <div class="admin-nav">
             <a href="index.php" class="btn-admin btn-admin-header">
-                ⬅️ Overzicht Routepunten
+                Overzicht Routepunten
             </a>
             <a href="../index.php" target="_blank" class="btn-admin btn-admin-header">
-                👁️ Bekijk Website
+                Bekijk Website
             </a>
-            <a href="logout.php" class="btn-admin btn-admin-danger">
-                🚪 Uitloggen
+            <a href="logout.php" class="btn-delete-text">
+                Uitloggen
             </a>
         </div>
     </header>

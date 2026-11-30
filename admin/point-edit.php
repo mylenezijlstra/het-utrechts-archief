@@ -227,7 +227,7 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
             <a href="../index.php" target="_blank" class="btn-admin btn-admin-header">
                 Bekijk Website
             </a>
-            <a href="logout.php" class="btn-admin btn-admin-danger">
+            <a href="logout.php" class="btn-delete-text">
                 Uitloggen
             </a>
         </div>
@@ -361,8 +361,8 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                                             <a href="<?= e($item['archive_url']) ?>" target="_blank" rel="noopener" style="color: var(--hua-purple); font-size: 0.78rem;">Bekijk in HUA Beeldbank</a>
                                         <?php endif; ?>
                                     </div>
-                                    <div style="padding: 8px 12px; background: #eee; text-align: right;">
-                                        <button type="submit" name="delete_media_id" value="<?= (int)$item['id'] ?>" class="btn-admin btn-admin-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="return confirm('Afbeelding ontkoppelen van dit routepunt?');">
+                                    <div style="padding: 8px 12px; background: #f9fafb; border-top: 1px solid #e5e7eb; text-align: right;">
+                                        <button type="submit" name="delete_media_id" value="<?= (int)$item['id'] ?>" class="btn-delete-text" onclick="return confirm('Afbeelding ontkoppelen van dit routepunt?');">
                                             Verwijder foto
                                         </button>
                                     </div>
