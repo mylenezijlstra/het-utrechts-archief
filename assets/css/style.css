@@ -461,6 +461,19 @@ body.high-contrast .btn-header {
     border-color: var(--hua-red);
 }
 
+.btn-video-restart svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.btn-video-restart svg path:first-child {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
 .btn-fullscreen svg {
     width: 22px;
     height: 22px;

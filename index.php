@@ -91,6 +91,12 @@ $db = getDB();
                 <div class="video-controls-bar">
                     <div class="video-buttons-row">
                         <div class="controls-left">
+                            <button id="btn-restart" class="btn-video-ctrl btn-video-restart" type="button" aria-label="Vanaf het begin afspelen" title="Vanaf het begin afspelen">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 5v14" />
+                                    <path d="M20 5 9 12l11 7V5Z" />
+                                </svg>
+                            </button>
                             <button id="btn-play" class="btn-video-ctrl btn-video-play" aria-label="Afspelen" title="Afspelen / Pauze">
                                 <span id="play-icon" class="play-icon-wrap" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>

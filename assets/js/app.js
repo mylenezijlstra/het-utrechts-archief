@@ -369,6 +369,33 @@ class HuaApp {
         }
     }
 
+    restartVideo() {
+        if (!this.video) return;
+
+        const startFromBeginning = () => {
+            this.video.currentTime = 0;
+            this.updateScrubber(0);
+            if (this.map) {
+                this.map.updateBoatProgress(0, this.totalDuration);
+            }
+            if (this.points.length > 0) {
+                this.updateActivePoint(this.points[0]);
+            }
+            this.video.play().catch(error => {
+                console.error('Kon de video niet vanaf het begin afspelen:', error);
+            });
+        };
+
+        if (this.video.readyState < 1) {
+            this._pendingSeek = 0;
+            this.video.load();
+            this.video.addEventListener('loadedmetadata', startFromBeginning, { once: true });
+            return;
+        }
+
+        startFromBeginning();
+    }
+
     setupFullscreenControls() {
         const card = document.getElementById('video-card');
         const button = document.getElementById('btn-fullscreen');
@@ -458,6 +485,13 @@ class HuaApp {
         if (btnPlay) {
             btnPlay.addEventListener('click', () => {
                 this.togglePlay();
+            });
+        }
+
+        const btnRestart = document.getElementById('btn-restart');
+        if (btnRestart) {
+            btnRestart.addEventListener('click', () => {
+                this.restartVideo();
             });
         }
 
