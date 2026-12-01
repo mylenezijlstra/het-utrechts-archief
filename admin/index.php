@@ -109,7 +109,11 @@ $points = $stmt->fetchAll();
             <span style="font-size: 1.1rem; font-weight: bold; margin-left: 8px;">CMS Beheersysteem</span>
         </a>
 
-        <div class="admin-nav">
+        <button type="button" class="admin-menu-toggle menu-toggle" aria-controls="admin-menu" aria-expanded="false" aria-label="Menu openen">
+            <span class="admin-menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="admin-nav" id="admin-menu">
             <span style="color: #555555; font-size: 0.9rem;">
                 Ingelogd als: <strong><?= e($user['username']) ?></strong>
             </span>
@@ -119,11 +123,17 @@ $points = $stmt->fetchAll();
             <a href="../index.php" target="_blank" class="btn-admin btn-admin-header">
                 Bekijk Website
             </a>
+            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle">
+                Header verbergen
+            </button>
             <a href="logout.php" class="btn-delete-text">
                 Uitloggen
             </a>
         </div>
     </header>
+    <button type="button" class="header-show-toggle" hidden>
+        Header tonen
+    </button>
 
     <main class="admin-container">
         
@@ -150,6 +160,7 @@ $points = $stmt->fetchAll();
                 </div>
             <?php endif; ?>
 
+            <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>
                     <tr>
@@ -214,6 +225,7 @@ $points = $stmt->fetchAll();
                     <?php endif; ?>
                 </tbody>
             </table>
+            </div>
         </div>
 
         <div class="admin-card" style="margin-top: 24px;">
@@ -243,6 +255,7 @@ $points = $stmt->fetchAll();
 
     </main>
 
+    <script src="../assets/js/menu.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         // Maak een JavaScript-versie van alle routepunten voor de kaart.

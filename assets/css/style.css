@@ -117,6 +117,52 @@ body.high-contrast .hua-title-group p {
     flex-wrap: wrap;
 }
 
+.hua-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--hua-border);
+    border-radius: var(--hua-radius);
+    background: #ffffff;
+    color: var(--hua-text);
+    cursor: pointer;
+}
+
+.hua-menu-icon,
+.hua-menu-icon::before,
+.hua-menu-icon::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+}
+
+.hua-menu-icon {
+    position: relative;
+}
+
+.hua-menu-icon::before,
+.hua-menu-icon::after {
+    position: absolute;
+    left: 0;
+    content: "";
+}
+
+.hua-menu-icon::before {
+    top: -6px;
+}
+
+.hua-menu-icon::after {
+    top: 6px;
+}
+
+.hua-menu-toggle:focus-visible {
+    outline: 4px solid var(--hua-focus);
+    outline-offset: 2px;
+}
+
 /* Touch-optimized Buttons (min 48x48px target) */
 .btn-touch {
     display: inline-flex;
@@ -814,38 +860,6 @@ body.high-contrast .info-card-header h2 {
     gap: 12px;
 }
 
-/* Attract Mode Banner */
-.attract-banner {
-    position: fixed;
-    bottom: 95px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--hua-red);
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    padding: 14px 28px;
-    border-radius: var(--hua-radius);
-    font-size: 1.1rem;
-    font-weight: 700;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    z-index: 1500;
-    display: none;
-    align-items: center;
-    gap: 14px;
-    animation: bounce 2s infinite;
-    cursor: pointer;
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
-    40% { transform: translate(-50%, -10px); }
-    60% { transform: translate(-50%, -5px); }
-}
-
-.attract-banner.visible {
-    display: flex;
-}
-
 /* Lightbox Image Preview */
 .lightbox-img-wrap {
     text-align: center;
@@ -862,4 +876,128 @@ body.high-contrast .info-card-header h2 {
     margin-top: 14px;
     text-align: left;
     font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+    .hua-header {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .hua-brand {
+        min-width: 0;
+        flex: 1 1 auto;
+        gap: 8px;
+    }
+
+    .hua-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hua-title-group h1 {
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    .hua-title-group p {
+        font-size: 0.72rem;
+    }
+
+    .hua-menu-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+    }
+
+    .hua-header-actions {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 12px;
+        right: 12px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        background: #ffffff;
+        border: 1px solid var(--hua-border);
+        box-shadow: var(--hua-shadow);
+    }
+
+    .hua-header.menu-open .hua-header-actions {
+        display: flex;
+    }
+
+    .hua-header-actions > * {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    body.high-contrast .hua-menu-toggle,
+    body.high-contrast .hua-header-actions {
+        background: #000000;
+        color: #ffffff;
+        border-color: #ffffff;
+    }
+
+    .app-container {
+        padding: 14px 12px;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hua-header {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .hua-brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hua-title-group h1 {
+        font-size: 0.9rem;
+    }
+
+    .hua-title-group p {
+        font-size: 0.65rem;
+    }
+}
+
+.hua-header.is-collapsed,
+.hua-header.is-collapsed + .header-show-toggle + .hua-diagonal-strip {
+    display: none;
+}
+
+.header-show-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1201;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--hua-border);
+    border-radius: var(--hua-radius);
+    background: #ffffff;
+    color: var(--hua-text);
+    box-shadow: var(--hua-shadow);
+    font: 600 0.9rem var(--font-body);
+    cursor: pointer;
+}
+
+.header-show-toggle:focus-visible {
+    outline: 4px solid var(--hua-focus);
+    outline-offset: 2px;
+}
+
+.header-show-toggle[hidden] {
+    display: none !important;
+}
+
+body.high-contrast .header-show-toggle {
+    background: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
 }

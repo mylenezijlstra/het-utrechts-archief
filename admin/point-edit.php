@@ -220,18 +220,28 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
             <span style="font-size: 1.1rem; font-weight: bold; margin-left: 8px;">CMS Beheersysteem</span>
         </a>
 
-        <div class="admin-nav">
+        <button type="button" class="admin-menu-toggle menu-toggle" aria-controls="admin-menu" aria-expanded="false" aria-label="Menu openen">
+            <span class="admin-menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="admin-nav" id="admin-menu">
             <a href="index.php" class="btn-admin btn-admin-header">
                 Overzicht Routepunten
             </a>
             <a href="../index.php" target="_blank" class="btn-admin btn-admin-header">
                 Bekijk Website
             </a>
+            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle">
+                Header verbergen
+            </button>
             <a href="logout.php" class="btn-delete-text">
                 Uitloggen
             </a>
         </div>
     </header>
+    <button type="button" class="header-show-toggle" hidden>
+        Header tonen
+    </button>
 
     <main class="admin-container">
         
@@ -418,6 +428,7 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
     $otherStmt->execute(['id' => $id]);
     $otherPoints = $otherStmt->fetchAll();
     ?>
+    <script src="../assets/js/menu.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         const latInput = document.getElementById('latitude');

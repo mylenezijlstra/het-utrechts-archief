@@ -8,7 +8,6 @@ class HuaApp {
         this.video = null;
         this.map = null;
         this.idleTimer = null;
-        this.isAttractMode = false;
         this.totalDuration = 182; // 03:02 video
         this.isScrubbing = false;
     }
@@ -46,7 +45,7 @@ class HuaApp {
         // 6. Setup UI Event Listeners (Audio, Lang, Modals, Quiz)
         this.setupEventListeners();
 
-        // 7. Setup Attract Mode
+        // 7. Start the inactivity timer for automatic muted playback
         this.resetIdleTimer();
 
         // Show start modal by default
@@ -514,14 +513,6 @@ class HuaApp {
             }
         });
 
-        // Attract Banner Click
-        const attractBanner = document.getElementById('attract-banner');
-        if (attractBanner) {
-            attractBanner.addEventListener('click', () => {
-                this.exitAttractMode();
-            });
-        }
-
         // User activity resets idle timer
         ['touchstart', 'mousedown', 'keydown', 'scroll'].forEach(evt => {
             window.addEventListener(evt, () => this.resetIdleTimer(), { passive: true });
@@ -564,31 +555,13 @@ class HuaApp {
     }
 
     resetIdleTimer() {
-        if (this.isAttractMode) {
-            this.exitAttractMode();
-        }
         clearTimeout(this.idleTimer);
-        // After 75 seconds of no activity, switch to Attract Mode
         this.idleTimer = setTimeout(() => {
-            this.enterAttractMode();
+            if (this.video && this.video.paused) {
+                this.video.muted = true;
+                this.video.play().catch(() => {});
+            }
         }, 75000);
-    }
-
-    enterAttractMode() {
-        this.isAttractMode = true;
-        const banner = document.getElementById('attract-banner');
-        if (banner) banner.classList.add('visible');
-
-        if (this.video && this.video.paused) {
-            this.video.muted = true;
-            this.video.play().catch(() => {});
-        }
-    }
-
-    exitAttractMode() {
-        this.isAttractMode = false;
-        const banner = document.getElementById('attract-banner');
-        if (banner) banner.classList.remove('visible');
     }
 
     formatTime(sec) {

@@ -56,10 +56,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?= renderHuaLogoSvg('white') ?>
             <span style="font-size: 1.1rem; font-weight: bold; margin-left: 8px;">CMS Beheeromgeving</span>
         </a>
-        <a href="../index.php" class="btn-admin btn-admin-header">
-            Terug naar website
-        </a>
+        <button type="button" class="admin-menu-toggle menu-toggle" aria-controls="admin-menu" aria-expanded="false" aria-label="Menu openen">
+            <span class="admin-menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="admin-nav" id="admin-menu">
+            <a href="../index.php" class="btn-admin btn-admin-header">
+                Terug naar website
+            </a>
+            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle">
+                Header verbergen
+            </button>
+        </nav>
     </header>
+    <button type="button" class="header-show-toggle" hidden>
+        Header tonen
+    </button>
 
     <div class="login-wrap">
         <div class="login-card">
@@ -100,5 +111,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 
+    <script src="../assets/js/menu.js"></script>
 </body>
 </html>

@@ -36,17 +36,17 @@ $db = getDB();
             </div>
         </a>
 
-        <div class="hua-header-actions" role="toolbar" aria-label="Applicatie instellingen en informatie">
+        <button type="button" class="hua-menu-toggle menu-toggle" aria-controls="app-menu" aria-expanded="false" aria-label="Menu openen">
+            <span class="hua-menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="hua-header-actions" id="app-menu" aria-label="Applicatie instellingen en informatie">
             <button id="btn-colofon" class="btn-touch btn-header" aria-haspopup="dialog" aria-label="Informatie en makers van deze applicatie">
                 <span data-i18n-nl="Over & Colofon" data-i18n-en="About & Colophon">Over & Colofon</span>
             </button>
 
             <button id="btn-quiz" class="btn-touch btn-header" aria-haspopup="dialog" aria-label="Familie Quiz over de Oudegracht">
                 <span data-i18n-nl="Familie Quiz" data-i18n-en="Family Quiz">Familie Quiz</span>
-            </button>
-
-            <button id="btn-audio" class="btn-touch btn-header" aria-pressed="false" aria-label="Schakel omgevingsgeluid in of uit">
-                <span data-i18n-nl="Geluid: Uit" data-i18n-en="Sound: Off">Geluid: Uit</span>
             </button>
 
             <button id="btn-lang" class="btn-touch btn-header" aria-label="Wissel van taal tussen Nederlands en Engels">
@@ -60,8 +60,14 @@ $db = getDB();
             <a href="admin/" class="btn-touch btn-header" title="Beheeromgeving voor medewerkers">
                 <span data-i18n-nl="Beheer (CMS)" data-i18n-en="CMS Admin">Beheer (CMS)</span>
             </a>
-        </div>
+            <button type="button" class="btn-touch btn-header header-collapse-toggle">
+                Header verbergen
+            </button>
+        </nav>
     </header>
+    <button type="button" class="header-show-toggle" hidden>
+        Header tonen
+    </button>
 
     <!-- Authentieke HUA Diagonale Strepen Strook -->
     <?= renderDiagonalDivider() ?>
@@ -92,6 +98,9 @@ $db = getDB();
                                 <span id="play-icon" class="play-icon-wrap" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                                 </span>
+                            </button>
+                            <button id="btn-audio" class="btn-video-ctrl" aria-pressed="false" aria-label="Schakel omgevingsgeluid in of uit">
+                                <span data-i18n-nl="Geluid: Uit" data-i18n-en="Sound: Off">Geluid: Uit</span>
                             </button>
                         </div>
                     </div>
@@ -158,13 +167,6 @@ $db = getDB();
             </div>
         </div>
     </nav>
-
-    <!-- Attract Mode Banner (voor museumpasanten) -->
-    <div class="attract-banner" id="attract-banner" role="status" aria-live="assertive">
-        <span data-i18n-nl="Raak het scherm aan om zelf over de Oudegracht te varen" data-i18n-en="Touch the screen to explore Utrecht's Oudegracht">
-            Raak het scherm aan om zelf over de Oudegracht te varen
-        </span>
-    </div>
 
     <!-- MODAL 1: Start & Uitleg Pop-up -->
     <div class="modal-backdrop" id="modal-start" role="dialog" aria-modal="true" aria-labelledby="start-title">
@@ -349,6 +351,7 @@ $db = getDB();
     </script>
 
     <!-- App Scripts -->
+    <script src="assets/js/menu.js"></script>
     <script src="assets/js/audio.js"></script>
     <script src="assets/js/map.js"></script>
     <script src="assets/js/app.js"></script>

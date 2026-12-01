@@ -38,6 +38,37 @@ body {
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--hua-border);
+    position: relative;
+    z-index: 20;
+}
+
+.admin-header.is-collapsed {
+    display: none;
+}
+
+.header-show-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1201;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--hua-border);
+    border-radius: var(--hua-radius);
+    background: #ffffff;
+    color: var(--hua-text);
+    box-shadow: var(--hua-shadow);
+    font: 600 0.9rem Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+.header-show-toggle:focus-visible {
+    outline: 3px solid #237870;
+    outline-offset: 2px;
+}
+
+.header-show-toggle[hidden] {
+    display: none !important;
 }
 
 .admin-brand {
@@ -58,6 +89,52 @@ body {
     display: flex;
     align-items: center;
     gap: 14px;
+}
+
+.admin-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--hua-border);
+    border-radius: var(--hua-radius);
+    background: #ffffff;
+    color: var(--hua-text);
+    cursor: pointer;
+}
+
+.admin-menu-icon,
+.admin-menu-icon::before,
+.admin-menu-icon::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+}
+
+.admin-menu-icon {
+    position: relative;
+}
+
+.admin-menu-icon::before,
+.admin-menu-icon::after {
+    position: absolute;
+    left: 0;
+    content: "";
+}
+
+.admin-menu-icon::before {
+    top: -6px;
+}
+
+.admin-menu-icon::after {
+    top: 6px;
+}
+
+.admin-menu-toggle:focus-visible {
+    outline: 3px solid #237870;
+    outline-offset: 2px;
 }
 
 .btn-admin {
@@ -183,6 +260,12 @@ body {
     width: 100%;
     border-collapse: collapse;
     margin-top: 10px;
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .admin-table th, .admin-table td {
@@ -314,4 +397,138 @@ textarea.form-control {
     background: #d4edda;
     color: #155724;
     border: 1px solid #c3e6cb;
+}
+
+@media (max-width: 760px) {
+    .admin-header {
+        padding: 10px 16px;
+        gap: 12px;
+    }
+
+    .admin-brand {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .admin-brand .hua-brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .admin-brand > span {
+        margin-left: 0 !important;
+        font-size: 0.95rem !important;
+    }
+
+    .admin-menu-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+    }
+
+    .admin-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 16px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--hua-border);
+        box-shadow: var(--hua-shadow);
+    }
+
+    .admin-header.menu-open .admin-nav {
+        display: flex;
+    }
+
+    .admin-nav > a,
+    .admin-nav > .btn-admin,
+    .admin-nav > .btn-delete-text {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    .admin-nav > span {
+        padding: 8px 12px;
+    }
+
+    .admin-container {
+        margin: 16px auto;
+        padding: 0 12px;
+    }
+
+    .admin-card {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    .admin-card-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-card-header > .btn-admin {
+        align-self: flex-start;
+    }
+
+    .admin-table {
+        min-width: 820px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .form-full {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .login-wrap {
+        padding: 20px 12px;
+    }
+
+    .login-card {
+        padding: 24px 18px;
+    }
+
+    body .cms-map-wrap,
+    body .edit-map-wrap {
+        height: 300px;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-header {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .admin-container {
+        padding: 0 8px;
+    }
+
+    .admin-card {
+        padding: 12px;
+    }
+
+    .form-control {
+        font-size: 16px;
+    }
 }
