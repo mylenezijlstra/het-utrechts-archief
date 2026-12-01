@@ -99,4 +99,4 @@ het-utrechts-archief/
 - **Begeleider / Educator:** Ellen Blom (`e.blom@hetutrechtsarchief.nl`)
 - **Ontwerp & Realisatie:** Mylène Zijlstra (Grafisch Lyceum Utrecht)
 - **Aanleiding:** 900-jarig bestaan van de Utrechtse Oudegracht (1127–2027)
-- **Jurypresentatie:** 7 december 2026, Auditorium Het Utrechts Archief, Hamburgerstraat 28, Utrecht.
+- **Jurypresentatie:** 7 december 2026, Auditorium Het Utrechts Archief, Hamburgerstraat 28, Utrecht. 
