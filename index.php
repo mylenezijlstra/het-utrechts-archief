@@ -307,10 +307,10 @@ $db = getDB();
 
     <!-- MODAL 4: Image Lightbox Modal -->
     <div class="modal-backdrop" id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-        <div class="modal-box modal-large" style="background: #111; color: #fff;">
-            <div class="modal-header" style="background: #000; border-bottom: 1px solid #333;">
+        <div class="modal-box modal-large lightbox-modal">
+            <div class="modal-header lightbox-modal-header">
                 <h2><span data-i18n-nl="Historische Beeldbank Utrechts Archief" data-i18n-en="Utrecht Archives Historical Image">Historische Beeldbank</span></h2>
-                <button class="btn-close-modal" data-close-modal aria-label="Sluit afbeelding">&times;</button>
+                <button class="btn-close-modal lightbox-close" data-close-modal aria-label="Sluit afbeelding">&times;</button>
             </div>
             <div class="modal-body" style="padding: 16px;">
                 <div class="lightbox-img-wrap">
@@ -318,9 +318,6 @@ $db = getDB();
                 </div>
                 <div class="lightbox-meta">
                     <p id="lightbox-caption" style="font-weight: bold; font-size: 1.05rem; margin-bottom: 8px;"></p>
-                    <a id="lightbox-archivelink" href="#" target="_blank" rel="noopener" class="btn-touch btn-header" style="font-size: 0.85rem; padding: 8px 16px; background: var(--hua-gold); color: var(--hua-purple); font-weight: bold;">
-                        <span data-i18n-nl="Bekijk origineel in beeldbank HUA" data-i18n-en="View original in Utrecht Archives">Bekijk origineel in beeldbank HUA</span>
-                    </a>
                 </div>
             </div>
         </div>

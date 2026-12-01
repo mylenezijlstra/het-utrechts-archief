@@ -296,7 +296,6 @@ class HuaApp {
     openLightbox(img) {
         const modalImg = document.getElementById('lightbox-img');
         const modalCaption = document.getElementById('lightbox-caption');
-        const modalArchiveLink = document.getElementById('lightbox-archivelink');
 
         const caption = this.currentLang === 'nl' ? img.caption_nl : img.caption_en;
         const alt = this.currentLang === 'nl' ? img.alt_text_nl : img.alt_text_en;
@@ -307,14 +306,6 @@ class HuaApp {
         }
         if (modalCaption) {
             modalCaption.textContent = caption || alt;
-        }
-        if (modalArchiveLink) {
-            if (img.archive_url) {
-                modalArchiveLink.href = img.archive_url;
-                modalArchiveLink.style.display = 'inline-block';
-            } else {
-                modalArchiveLink.style.display = 'none';
-            }
         }
 
         this.openModal('modal-lightbox');
