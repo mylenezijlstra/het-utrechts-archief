@@ -57,16 +57,15 @@ $db = getDB();
                 <span data-i18n-nl="Hoog Contrast" data-i18n-en="High Contrast">Hoog Contrast</span>
             </button>
 
-            <a href="admin/" class="btn-touch btn-header" title="Beheeromgeving voor medewerkers">
-                <span data-i18n-nl="Beheer (CMS)" data-i18n-en="CMS Admin">Beheer (CMS)</span>
-            </a>
-            <button type="button" class="btn-touch btn-header header-collapse-toggle">
-                Header verbergen
+            <button type="button" class="btn-touch btn-header header-collapse-toggle" aria-label="Header verbergen" title="Header verbergen">
+                <svg class="header-chevron header-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7" /></svg>
+                <span>Header verbergen</span>
             </button>
         </nav>
     </header>
-    <button type="button" class="header-show-toggle" hidden>
-        Header tonen
+    <button type="button" class="header-show-toggle" aria-label="Header tonen" title="Header tonen" hidden>
+        <svg class="header-chevron header-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7" /></svg>
+        <span>Header tonen</span>
     </button>
 
     <!-- Authentieke HUA Diagonale Strepen Strook -->
@@ -98,9 +97,6 @@ $db = getDB();
                                 <span id="play-icon" class="play-icon-wrap" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                                 </span>
-                            </button>
-                            <button id="btn-audio" class="btn-video-ctrl" aria-pressed="false" aria-label="Schakel omgevingsgeluid in of uit">
-                                <span data-i18n-nl="Geluid: Uit" data-i18n-en="Sound: Off">Geluid: Uit</span>
                             </button>
                         </div>
                     </div>
@@ -325,11 +321,9 @@ $db = getDB();
     <script>
     // Inline interactieve quiz voor families
     function handleQuizAnswer(qNum, isCorrect, btn) {
-        window.huaSound.init();
         const feedback = document.getElementById(`quiz-feedback-${qNum}`);
         feedback.style.display = 'block';
         if (isCorrect) {
-            window.huaSound.playArrival();
             feedback.style.color = '#008899';
             feedback.innerHTML = '<strong>Helemaal goed!</strong> Uitstekend speurwerk!';
             btn.style.background = '#d4edda';
@@ -342,7 +336,6 @@ $db = getDB();
                 }
             }, 900);
         } else {
-            window.huaSound.playClick();
             feedback.style.color = '#EE2D27';
             feedback.innerHTML = '<em>Helaas, probeer het nog eens!</em>';
             btn.style.background = '#f8d7da';
@@ -352,7 +345,6 @@ $db = getDB();
 
     <!-- App Scripts -->
     <script src="assets/js/menu.js"></script>
-    <script src="assets/js/audio.js"></script>
     <script src="assets/js/map.js"></script>
     <script src="assets/js/app.js"></script>
 

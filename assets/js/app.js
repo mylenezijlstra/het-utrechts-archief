@@ -42,7 +42,7 @@ class HuaApp {
         this.setupVideoEvents();
         this.setupTouchGestures();
 
-        // 6. Setup UI Event Listeners (Audio, Lang, Modals, Quiz)
+        // 6. Setup UI Event Listeners (Lang, Modals, Quiz)
         this.setupEventListeners();
 
         // 7. Start the inactivity timer for automatic muted playback
@@ -53,7 +53,7 @@ class HuaApp {
 
         // Set initial point
         if (this.points.length > 0) {
-            this.updateActivePoint(this.points[0], false);
+            this.updateActivePoint(this.points[0]);
         }
     }
 
@@ -72,7 +72,6 @@ class HuaApp {
                 <div class="minimap-node-label">${this.currentLang === 'nl' ? p.title_nl : p.title_en}</div>
             `;
             btn.addEventListener('click', () => {
-                window.huaSound.playClick();
                 this.seekToPoint(p.id);
             });
             container.appendChild(btn);
@@ -129,7 +128,7 @@ class HuaApp {
             // Find current active point based on start & end time
             const activePt = this.points.find(p => curTime >= p.video_start_sec && curTime < p.video_end_sec);
             if (activePt && (!this.currentPoint || activePt.id !== this.currentPoint.id)) {
-                this.updateActivePoint(activePt, true);
+                this.updateActivePoint(activePt);
             }
         });
 
@@ -177,7 +176,6 @@ class HuaApp {
             scrubberContainer.addEventListener('mousedown', (e) => {
                 e.stopPropagation();
                 this.isScrubbing = true;
-                window.huaSound.playClick();
                 applyScrub(getScrubTime(e));
             });
 
@@ -195,7 +193,6 @@ class HuaApp {
             scrubberContainer.addEventListener('touchstart', (e) => {
                 e.stopPropagation();
                 this.isScrubbing = true;
-                window.huaSound.playClick();
                 applyScrub(getScrubTime(e));
             }, { passive: false });
 
@@ -224,13 +221,8 @@ class HuaApp {
         }
     }
 
-    updateActivePoint(point, playChime = false) {
+    updateActivePoint(point) {
         this.currentPoint = point;
-
-        // Sound chime on new landmark
-        if (playChime) {
-            window.huaSound.playArrival();
-        }
 
         // Update Info Card
         const titleEl = document.getElementById('info-title');
@@ -334,7 +326,7 @@ class HuaApp {
         const targetSec = Number(pt.video_start_sec);
 
         // Update UI immediately regardless of video state
-        this.updateActivePoint(pt, true);
+        this.updateActivePoint(pt);
         this.updateScrubber(targetSec);
         if (this.map) {
             this.map.updateBoatProgress(targetSec, this.totalDuration);
@@ -367,7 +359,6 @@ class HuaApp {
         if (this.video.paused) {
             this.video.play().catch(() => {});
         }
-        window.huaSound.playClick();
     }
 
     skipPoint(direction) {
@@ -375,12 +366,10 @@ class HuaApp {
         const curIdx = this.points.findIndex(p => p.id == this.currentPoint.id);
         const nextIdx = Math.max(0, Math.min(this.points.length - 1, curIdx + direction));
         this.seekToPoint(this.points[nextIdx].id);
-        window.huaSound.playClick();
     }
 
     togglePlay() {
         if (!this.video) return;
-        window.huaSound.init();
         if (this.video.paused) {
             this.video.play().catch(() => {});
         } else {
@@ -439,21 +428,10 @@ class HuaApp {
             });
         }
 
-        // Audio Toggle (No emoji)
-        const btnAudio = document.getElementById('btn-audio');
-        if (btnAudio) {
-            btnAudio.addEventListener('click', () => {
-                const unmuted = window.huaSound.toggleMute();
-                btnAudio.textContent = unmuted ? 'Geluid: Aan' : 'Geluid: Uit';
-                btnAudio.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
-            });
-        }
-
         // Language Switcher (No emoji)
         const btnLang = document.getElementById('btn-lang');
         if (btnLang) {
             btnLang.addEventListener('click', () => {
-                window.huaSound.playClick();
                 this.setLanguage(this.currentLang === 'nl' ? 'en' : 'nl');
             });
         }
@@ -462,7 +440,6 @@ class HuaApp {
         const btnContrast = document.getElementById('btn-contrast');
         if (btnContrast) {
             btnContrast.addEventListener('click', () => {
-                window.huaSound.playClick();
                 document.body.classList.toggle('high-contrast');
                 const isHigh = document.body.classList.contains('high-contrast');
                 btnContrast.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
@@ -476,7 +453,6 @@ class HuaApp {
                 btn.classList.add('active');
                 const mode = btn.dataset.mode;
                 this.map.setLayer(mode);
-                window.huaSound.playClick();
             });
         });
 
@@ -484,7 +460,6 @@ class HuaApp {
         const btnColofon = document.getElementById('btn-colofon');
         if (btnColofon) {
             btnColofon.addEventListener('click', () => {
-                window.huaSound.playClick();
                 this.openModal('modal-colofon');
             });
         }
@@ -493,7 +468,6 @@ class HuaApp {
         const btnQuiz = document.getElementById('btn-quiz');
         if (btnQuiz) {
             btnQuiz.addEventListener('click', () => {
-                window.huaSound.playClick();
                 this.openModal('modal-quiz');
             });
         }
@@ -533,7 +507,7 @@ class HuaApp {
 
         // Re-render current active point & minimap
         if (this.currentPoint) {
-            this.updateActivePoint(this.currentPoint, false);
+            this.updateActivePoint(this.currentPoint);
         }
         this.renderMinimap();
     }

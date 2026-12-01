@@ -14,7 +14,6 @@ Interactieve webapplicatie en Content Management Systeem (CMS) voor **Het Utrech
 - **Archiefbronnen & Beeldbank:** Bij elk routepunt verschijnt historische toelichting en een fotogalerij met beelden uit Het Utrechts Archief inclusief modal-vergroting en directe link naar de HUA-beeldbank.
 - **Start-uitleg & Attract Mode:** Duidelijke introductiepop-up bij het openen en een aantrekkelijke kiosk-modus wanneer er 75 seconden geen interactie plaatsvindt.
 - **HUA Huisstijl & Colofon:** Authentieke typografie, HUA-logo, schuine streepjes (`/ / / /`) en officiële huisstijlkleuren (Paars `#010044`, Groenbeige `#B2910A`, Rood `#EE2D27`, Groen `#008899`). Colofon-pop-up met vermelding van HUA, Ellen Blom en de makers.
-- **Omgevingsgeluid:** Zachte klotsende watergeluiden en interactieklikken via de Web Audio API (geen muziek) met mute-knop.
 - **Meertaligheid (NL / EN):** Eenvoudig wisselen tussen Nederlands en Engels.
 - **Toegankelijkheid:** Voldoet aan [rijksoverheid.nl/toegankelijkheid](https://www.rijksoverheid.nl/toegankelijkheid) (WCAG 2.1 AA) met hoog-contrastmodus, schermlezerlabels en volledige toetsenbordnavigatie.
 - **Familie Quiz:** Interactieve mini-quiz voor families en kinderen met directe speelse feedback.
