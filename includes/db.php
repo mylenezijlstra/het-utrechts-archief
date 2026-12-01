@@ -101,7 +101,7 @@ function initDatabase(PDO $pdo) {
         . "Bezoekadres: Hamburgerstraat 28, 3512 NS Utrecht\n"
         . "Website: www.hetutrechtsarchief.nl\n\n"
         . "Ontwerp & Realisatie:\n"
-        . "Mylène Zijlstra & Iris Govaard (Grafisch Lyceum Utrecht)\n\n"
+        . "Mylène Zijlstra (Grafisch Lyceum Utrecht)\n\n"
         . "Bronmateriaal & Rechten: Het Utrechts Archief. De historische filmopname toont de Utrechtse Oudegracht in 1929 van de Gaardbrug tot de Stadhuisbrug.";
 
     $colofonEN = "This interactive web application and CMS were developed for Het Utrechts Archief on the occasion of the 900th anniversary of the Oudegracht canal in Utrecht (1127–2027) and the temporary exhibition 'Meet the Oudegracht'.\n\n"
@@ -110,7 +110,7 @@ function initDatabase(PDO $pdo) {
         . "Address: Hamburgerstraat 28, 3512 NS Utrecht\n"
         . "Website: www.hetutrechtsarchief.nl\n\n"
         . "Design & Development:\n"
-        . "Mylène Zijlstra & Iris Govaard (Grafisch Lyceum Utrecht)\n\n"
+        . "Mylène Zijlstra (Grafisch Lyceum Utrecht)\n\n"
         . "Archival Sources & Rights: Het Utrechts Archief. The historical film footage documents the Oudegracht canal in 1929 from Gaardbrug to Stadhuisbrug.";
 
     $introNL = "Welkom bij 'Ontmoet de Oudegracht' (1929)! Stap virtueel aan boord van de historische rondvaartboot en ontdek de Utrechtse Oudegracht aan de hand van unieke filmbeelden uit 1929 en origineel archiefmateriaal. Klik op de kaart of sleep over de tijdlijn om naar een locatie te varen.";
