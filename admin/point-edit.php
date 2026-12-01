@@ -354,8 +354,8 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                 </div>
 
                 <!-- Gekoppelde Archief Foto's -->
-                <?php if ($isEdit): ?>
-                    <div style="margin-top: 32px; border-top: 2px solid var(--hua-border); padding-top: 24px;">
+                <div style="margin-top: 32px; border-top: 2px solid var(--hua-border); padding-top: 24px;">
+                    <?php if ($isEdit): ?>
                         <h3 style="color: var(--hua-purple); margin-bottom: 14px;">Gekoppelde Archiefbeelden (<?= count($mediaItems) ?>)</h3>
 
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
@@ -379,37 +379,37 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                                 </div>
                             <?php endforeach; ?>
                         </div>
+                    <?php endif; ?>
 
-                        <!-- Foto Toevoegen -->
-                        <div style="background: #f7f6f2; border: 1px dashed var(--hua-gold); border-radius: var(--hua-radius); padding: 18px;">
-                            <h4 style="color: var(--hua-purple); margin-bottom: 10px;">Extra Archieffoto Koppelen</h4>
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label>Kies een gedownloade HUA archieffoto</label>
-                                    <select name="add_photo_file" class="form-control">
-                                        <option value="">-- Selecteer afbeelding --</option>
-                                        <?php foreach ($allImages as $imgPath): ?>
-                                            <?php $fn = basename($imgPath); ?>
-                                            <option value="<?= e($fn) ?>"><?= e($fn) ?> (<?= round(filesize($imgPath)/1024) ?> KB)</option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label>Onderschrift (Nederlands)</label>
-                                    <input type="text" name="add_photo_caption" class="form-control" placeholder="Bijv. Gezicht op de Maartensbrug met Dom">
-                                </div>
-                                <div class="form-group">
-                                    <label>Toegankelijke Alt-tekst (voor schermlezers)</label>
-                                    <input type="text" name="add_photo_alt" class="form-control" placeholder="Beschrijving wat er op de foto te zien is">
-                                </div>
-                                <div class="form-group">
-                                    <label>Officiële HUA Beeldbank URL (optioneel)</label>
-                                    <input type="url" name="add_photo_url" class="form-control" placeholder="https://hetutrechtsarchief.nl/beeld/...">
-                                </div>
+                    <!-- Foto Toevoegen -->
+                    <div style="background: #f7f6f2; border: 1px dashed var(--hua-gold); border-radius: var(--hua-radius); padding: 18px;">
+                        <h4 style="color: var(--hua-purple); margin-bottom: 10px;">Extra Archieffoto Koppelen</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Kies een gedownloade HUA archieffoto</label>
+                                <select name="add_photo_file" class="form-control">
+                                    <option value="">-- Selecteer afbeelding --</option>
+                                    <?php foreach ($allImages as $imgPath): ?>
+                                        <?php $fn = basename($imgPath); ?>
+                                        <option value="<?= e($fn) ?>"><?= e($fn) ?> (<?= round(filesize($imgPath)/1024) ?> KB)</option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Onderschrift (Nederlands)</label>
+                                <input type="text" name="add_photo_caption" class="form-control" placeholder="Bijv. Gezicht op de Maartensbrug met Dom">
+                            </div>
+                            <div class="form-group">
+                                <label>Toegankelijke Alt-tekst (voor schermlezers)</label>
+                                <input type="text" name="add_photo_alt" class="form-control" placeholder="Beschrijving wat er op de foto te zien is">
+                            </div>
+                            <div class="form-group">
+                                <label>Officiële HUA Beeldbank URL (optioneel)</label>
+                                <input type="url" name="add_photo_url" class="form-control" placeholder="https://hetutrechtsarchief.nl/beeld/...">
                             </div>
                         </div>
                     </div>
-                <?php endif; ?>
+                </div>
 
                 <div class="form-actions">
                     <a href="index.php" class="btn-admin btn-admin-secondary">Annuleren</a>
