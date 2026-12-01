@@ -1,5 +1,7 @@
 <?php
-// admin/index.php - CMS Dashboard
+// Dit bestand verzorgt het CMS-dashboard voor routepunten.
+
+// Laad database, hulpfuncties en authenticatie.
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/helpers.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -8,7 +10,7 @@ requireAuth();
 $user = getCurrentUser();
 $db = getDB();
 
-// Fetch points with translation and image count
+// Haal alle routepunten op met de Nederlandse titel en het aantal archieffoto's.
 $stmt = $db->query("
     SELECT 
         p.id, p.code, p.sort_order, p.video_start_sec, p.video_end_sec, 
@@ -243,6 +245,7 @@ $points = $stmt->fetchAll();
 
     <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // Maak een JavaScript-versie van alle routepunten voor de kaart.
         const points = <?= json_encode(array_map(function($pt) {
             return [
                 'id' => (int)$pt['id'],
@@ -257,6 +260,7 @@ $points = $stmt->fetchAll();
         const csrfToken = <?= json_encode(getCsrfToken()) ?>;
         const statusEl = document.getElementById('cms-map-status');
 
+        // Centreer de kaart rond de Oudegracht en beperk het zoombereik.
         const map = L.map('cms-route-map', {
             center: [52.0912, 5.1200],
             zoom: 16.5,
@@ -264,16 +268,19 @@ $points = $stmt->fetchAll();
             maxZoom: 19
         });
 
+        // Voeg de normale kaartlaag toe.
         const streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors',
             maxZoom: 19
         }).addTo(map);
 
+        // Voeg de satellietkaartlaag toe, maar toon deze pas na selectie.
         const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             attribution: 'Tiles &copy; Esri',
             maxZoom: 19
         });
 
+        // Wissel tussen de kaart- en luchtfotolaag.
         document.querySelectorAll('.cms-layer-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.cms-layer-btn').forEach(b => {
@@ -293,6 +300,7 @@ $points = $stmt->fetchAll();
             });
         });
 
+        // Teken een lijn tussen alle routepunten.
         const polyline = L.polyline(
             points.map(p => [p.latitude, p.longitude]),
             { color: '#237870', weight: 5, opacity: 0.8, dashArray: '4, 8' }
@@ -300,6 +308,7 @@ $points = $stmt->fetchAll();
 
         const markers = [];
 
+        // Voeg voor elk routepunt een versleepbare kaartmarkering toe.
         points.forEach((pt, idx) => {
             const icon = L.divIcon({
                 className: '',
@@ -315,6 +324,7 @@ $points = $stmt->fetchAll();
 
             marker.bindTooltip(`${pt.code}. ${pt.title}`, { direction: 'top', offset: [0, -14] });
 
+            // Werk tijdens het slepen meteen de positie van de lijn bij.
             marker.on('drag', (e) => {
                 const pos = e.target.getLatLng();
                 points[idx].latitude = pos.lat;
@@ -322,6 +332,7 @@ $points = $stmt->fetchAll();
                 polyline.setLatLngs(points.map(p => [p.latitude, p.longitude]));
             });
 
+            // Sla de nieuwe coördinaten na het loslaten op.
             marker.on('dragend', async (e) => {
                 const pos = e.target.getLatLng();
                 const lat = Number(pos.lat.toFixed(6));
