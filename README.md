@@ -61,7 +61,7 @@ het-utrechts-archief/
 │   ├── js/
 │   │   ├── app.js            # Video- & state-controller
 │   │   ├── map.js            # Leaflet interactieve kaart & vaarroute
-│   │   └── audio.js          # Procedurale Web Audio effecten
+│   │   └── menu.js           # Hamburger- en headerbediening
 │   ├── images/               # Hoge-resolutie archieffoto's HUA
 │   └── videos/
 │       └── videowebsite.mp4  # Historische filmopname uit 1929 (01:45)

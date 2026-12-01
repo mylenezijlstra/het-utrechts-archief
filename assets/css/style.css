@@ -163,6 +163,28 @@ body.high-contrast .hua-title-group p {
     outline-offset: 2px;
 }
 
+.hua-header .header-collapse-toggle {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+}
+
+.hua-header .header-collapse-toggle:hover,
+.hua-header .header-collapse-toggle:active {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+}
+
+.hua-header .header-collapse-toggle:focus-visible {
+    outline: 4px solid var(--hua-focus);
+    outline-offset: 2px;
+}
+
 /* Touch-optimized Buttons (min 48x48px target) */
 .btn-touch {
     display: inline-flex;
@@ -933,6 +955,12 @@ body.high-contrast .info-card-header h2 {
         justify-content: flex-start;
     }
 
+    .hua-header-actions > .header-collapse-toggle {
+        width: 44px;
+        align-self: flex-end;
+        justify-content: center;
+    }
+
     body.high-contrast .hua-menu-toggle,
     body.high-contrast .hua-header-actions {
         background: #000000;
@@ -972,27 +1000,23 @@ body.high-contrast .info-card-header h2 {
 }
 
 .header-show-toggle {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 1201;
-    display: inline-flex;
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--hua-border);
-    border-radius: var(--hua-radius);
-    background: #ffffff;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 28px 16px;
+    border: 0;
+    background: transparent;
     color: var(--hua-text);
-    box-shadow: var(--hua-shadow);
-    font: 600 0.9rem var(--font-body);
+    box-shadow: none;
     cursor: pointer;
 }
 
 .header-chevron {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -1010,7 +1034,7 @@ body.high-contrast .info-card-header h2 {
 
 .header-show-toggle:focus-visible {
     outline: 4px solid var(--hua-focus);
-    outline-offset: 2px;
+    outline-offset: -4px;
 }
 
 .header-show-toggle[hidden] {
@@ -1018,7 +1042,12 @@ body.high-contrast .info-card-header h2 {
 }
 
 body.high-contrast .header-show-toggle {
-    background: #000000;
     color: #ffffff;
-    border-color: #ffffff;
+}
+
+@media (max-width: 760px) {
+    .header-show-toggle {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
 }

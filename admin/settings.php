@@ -59,18 +59,16 @@ while ($row = $stmt->fetch()) {
             <a href="../index.php" target="_blank" class="btn-admin btn-admin-header">
                 Bekijk Website
             </a>
-            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle" aria-label="Header verbergen" title="Header verbergen">
+            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle" aria-label="Header verbergen">
                 <svg class="header-chevron header-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7" /></svg>
-                <span>Header verbergen</span>
             </button>
             <a href="logout.php" class="btn-delete-text">
                 Uitloggen
             </a>
         </div>
     </header>
-    <button type="button" class="header-show-toggle" aria-label="Header tonen" title="Header tonen" hidden>
+    <button type="button" class="header-show-toggle" aria-label="Header tonen" hidden>
         <svg class="header-chevron header-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7" /></svg>
-        <span>Header tonen</span>
     </button>
 
     <main class="admin-container">

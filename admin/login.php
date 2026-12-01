@@ -63,15 +63,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="../index.php" class="btn-admin btn-admin-header">
                 Terug naar website
             </a>
-            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle" aria-label="Header verbergen" title="Header verbergen">
+            <button type="button" class="btn-admin btn-admin-header header-collapse-toggle" aria-label="Header verbergen">
                 <svg class="header-chevron header-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7" /></svg>
-                <span>Header verbergen</span>
             </button>
         </nav>
     </header>
-    <button type="button" class="header-show-toggle" aria-label="Header tonen" title="Header tonen" hidden>
+    <button type="button" class="header-show-toggle" aria-label="Header tonen" hidden>
         <svg class="header-chevron header-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l7 7-7 7" /></svg>
-        <span>Header tonen</span>
     </button>
 
     <div class="login-wrap">

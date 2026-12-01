@@ -47,27 +47,23 @@ body {
 }
 
 .header-show-toggle {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 1201;
-    display: inline-flex;
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--hua-border);
-    border-radius: var(--hua-radius);
-    background: #ffffff;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 28px 16px;
+    border: 0;
+    background: transparent;
     color: var(--hua-text);
-    box-shadow: var(--hua-shadow);
-    font: 600 0.9rem Arial, Helvetica, sans-serif;
+    box-shadow: none;
     cursor: pointer;
 }
 
 .header-chevron {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -85,11 +81,33 @@ body {
 
 .header-show-toggle:focus-visible {
     outline: 3px solid #237870;
-    outline-offset: 2px;
+    outline-offset: -4px;
 }
 
 .header-show-toggle[hidden] {
     display: none !important;
+}
+
+.admin-header .header-collapse-toggle {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+}
+
+.admin-header .header-collapse-toggle:hover,
+.admin-header .header-collapse-toggle:active {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+}
+
+.admin-header .header-collapse-toggle:focus-visible {
+    outline: 3px solid #237870;
+    outline-offset: 2px;
 }
 
 .admin-brand {
@@ -477,6 +495,11 @@ textarea.form-control {
 
     .admin-nav > span {
         padding: 8px 12px;
+    }
+
+    .admin-nav > .header-collapse-toggle {
+        align-self: flex-end;
+        width: 44px;
     }
 
     .admin-container {
