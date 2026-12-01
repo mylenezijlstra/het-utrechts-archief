@@ -62,6 +62,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
         $error = 'Ongeldige sessie of CSRF-token.';
     } else {
+        $upload = $_FILES['add_photo_upload'] ?? null;
+        $uploadError = is_array($upload) ? (int)($upload['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
+        $hasUpload = $uploadError !== UPLOAD_ERR_NO_FILE;
+        $selectedImage = is_string($_POST['add_photo_file'] ?? null) ? trim($_POST['add_photo_file']) : '';
+        $uploadedImageName = null;
+        $uploadedImageTarget = null;
+        $uploadedImageMoved = false;
+
+        if ($hasUpload && $selectedImage !== '') {
+            $error = 'Kies een archieffoto uit de lijst of upload een foto vanaf je computer, niet allebei.';
+        } elseif ($hasUpload && $uploadError !== UPLOAD_ERR_OK) {
+            $error = in_array($uploadError, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
+                ? 'De foto is te groot om te uploaden.'
+                : 'Het uploaden van de foto is mislukt. Probeer het opnieuw.';
+        } elseif ($hasUpload) {
+            $temporaryPath = is_string($upload['tmp_name'] ?? null) ? $upload['tmp_name'] : '';
+            $imageInfo = $temporaryPath !== '' && is_uploaded_file($temporaryPath)
+                ? @getimagesize($temporaryPath)
+                : false;
+            $extensionByMime = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/gif' => 'gif',
+                'image/webp' => 'webp',
+                'image/bmp' => 'bmp',
+                'image/x-ms-bmp' => 'bmp',
+                'image/avif' => 'avif'
+            ];
+            $mimeType = is_array($imageInfo) ? ($imageInfo['mime'] ?? '') : '';
+
+            if (!isset($extensionByMime[$mimeType])) {
+                $error = 'Kies een geldige foto in JPEG-, PNG-, GIF-, WebP-, BMP- of AVIF-formaat.';
+            } else {
+                $uploadDirectory = __DIR__ . '/../assets/images';
+                if (!is_dir($uploadDirectory) || !is_writable($uploadDirectory)) {
+                    $error = 'De map voor foto’s is niet beschikbaar om bestanden op te slaan.';
+                } else {
+                    try {
+                        $uploadedImageName = bin2hex(random_bytes(16)) . '.' . $extensionByMime[$mimeType];
+                        $uploadedImageTarget = $uploadDirectory . '/' . $uploadedImageName;
+                    } catch (Throwable $exception) {
+                        error_log('Kon geen bestandsnaam voor foto-upload maken: ' . $exception->getMessage());
+                        $error = 'De foto kon niet worden voorbereid voor upload.';
+                    }
+                }
+            }
+        }
+
         $code = trim($_POST['code'] ?? '');
         $sortOrder = (int)($_POST['sort_order'] ?? 0);
         $startSec = (int)($_POST['video_start_sec'] ?? 0);
@@ -76,83 +124,118 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $titleEn = trim($_POST['title_en'] ?? '') ?: $titleNl;
         $descEn = trim($_POST['desc_en'] ?? '') ?: $descNl;
 
-        if (empty($code) || empty($titleNl)) {
+        if ($error === '' && (empty($code) || empty($titleNl))) {
             $error = 'Vul minimaal een routecode (bijv. 1 of 1a) en een Nederlandse titel in.';
-        } else {
-            if ($isEdit) {
-                $stmt = $db->prepare("
-                    UPDATE route_points 
-                    SET code = :code, sort_order = :sort_order, video_start_sec = :start, 
-                        video_end_sec = :end, latitude = :lat, longitude = :lng, 
-                        is_bridge = :is_bridge, is_active = :is_active
-                    WHERE id = :id
-                ");
-                $stmt->execute([
-                    'code' => $code,
-                    'sort_order' => $sortOrder,
-                    'start' => $startSec,
-                    'end' => $endSec,
-                    'lat' => $lat,
-                    'lng' => $lng,
-                    'is_bridge' => $isBridge,
-                    'is_active' => $isActive,
-                    'id' => $id
-                ]);
+        }
 
-                // Update translations
-                $stmt = $db->prepare("DELETE FROM route_translations WHERE route_point_id = :id");
-                $stmt->execute(['id' => $id]);
+        if ($error === '') {
+            try {
+                $db->beginTransaction();
 
-                $stmt = $db->prepare("INSERT INTO route_translations (route_point_id, lang_code, title, description) VALUES (?, ?, ?, ?)");
-                $stmt->execute([$id, 'nl', $titleNl, $descNl]);
-                $stmt->execute([$id, 'en', $titleEn, $descEn]);
-                $pointId = $id;
-            } else {
-                $stmt = $db->prepare("
-                    INSERT INTO route_points (code, sort_order, video_start_sec, video_end_sec, latitude, longitude, is_bridge, is_active)
-                    VALUES (:code, :sort_order, :start, :end, :lat, :lng, :is_bridge, :is_active)
-                ");
-                $stmt->execute([
-                    'code' => $code,
-                    'sort_order' => $sortOrder,
-                    'start' => $startSec,
-                    'end' => $endSec,
-                    'lat' => $lat,
-                    'lng' => $lng,
-                    'is_bridge' => $isBridge,
-                    'is_active' => $isActive
-                ]);
-                $pointId = $db->lastInsertId();
+                if ($isEdit) {
+                    $stmt = $db->prepare("
+                        UPDATE route_points
+                        SET code = :code, sort_order = :sort_order, video_start_sec = :start,
+                            video_end_sec = :end, latitude = :lat, longitude = :lng,
+                            is_bridge = :is_bridge, is_active = :is_active
+                        WHERE id = :id
+                    ");
+                    $stmt->execute([
+                        'code' => $code,
+                        'sort_order' => $sortOrder,
+                        'start' => $startSec,
+                        'end' => $endSec,
+                        'lat' => $lat,
+                        'lng' => $lng,
+                        'is_bridge' => $isBridge,
+                        'is_active' => $isActive,
+                        'id' => $id
+                    ]);
 
-                $stmt = $db->prepare("INSERT INTO route_translations (route_point_id, lang_code, title, description) VALUES (?, ?, ?, ?)");
-                $stmt->execute([$pointId, 'nl', $titleNl, $descNl]);
-                $stmt->execute([$pointId, 'en', $titleEn, $descEn]);
-            }
+                    // Update translations
+                    $stmt = $db->prepare("DELETE FROM route_translations WHERE route_point_id = :id");
+                    $stmt->execute(['id' => $id]);
 
-            // Handle New Photo Addition (from dropdown or uploaded)
-            if (!empty($_POST['add_photo_file'])) {
-                $chosenFile = basename($_POST['add_photo_file']);
-                $photoPath = 'assets/images/' . $chosenFile;
-                $archiveUrl = trim($_POST['add_photo_url'] ?? '');
+                    $stmt = $db->prepare("INSERT INTO route_translations (route_point_id, lang_code, title, description) VALUES (?, ?, ?, ?)");
+                    $stmt->execute([$id, 'nl', $titleNl, $descNl]);
+                    $stmt->execute([$id, 'en', $titleEn, $descEn]);
+                    $pointId = $id;
+                } else {
+                    $stmt = $db->prepare("
+                        INSERT INTO route_points (code, sort_order, video_start_sec, video_end_sec, latitude, longitude, is_bridge, is_active)
+                        VALUES (:code, :sort_order, :start, :end, :lat, :lng, :is_bridge, :is_active)
+                    ");
+                    $stmt->execute([
+                        'code' => $code,
+                        'sort_order' => $sortOrder,
+                        'start' => $startSec,
+                        'end' => $endSec,
+                        'lat' => $lat,
+                        'lng' => $lng,
+                        'is_bridge' => $isBridge,
+                        'is_active' => $isActive
+                    ]);
+                    $pointId = $db->lastInsertId();
+
+                    $stmt = $db->prepare("INSERT INTO route_translations (route_point_id, lang_code, title, description) VALUES (?, ?, ?, ?)");
+                    $stmt->execute([$pointId, 'nl', $titleNl, $descNl]);
+                    $stmt->execute([$pointId, 'en', $titleEn, $descEn]);
+                }
+
                 $captionNl = trim($_POST['add_photo_caption'] ?? '');
-                $altNl = trim($_POST['add_photo_alt'] ?? '') ?: $captionNl;
+                if ($selectedImage !== '') {
+                    $chosenFile = basename($selectedImage);
+                    $photoPath = 'assets/images/' . $chosenFile;
+                    if (!is_file(__DIR__ . '/../' . $photoPath)) {
+                        throw new RuntimeException('De geselecteerde archieffoto bestaat niet meer.');
+                    }
 
-                $stmt = $db->prepare("
-                    INSERT INTO media_items (route_point_id, image_path, archive_url, caption_nl, caption_en, alt_text_nl, alt_text_en, sort_order)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, 99)
-                ");
-                $stmt->execute([$pointId, $photoPath, $archiveUrl, $captionNl, $captionNl, $altNl, $altNl]);
+                    $stmt = $db->prepare("
+                        INSERT INTO media_items (route_point_id, image_path, archive_url, caption_nl, caption_en, alt_text_nl, alt_text_en, sort_order)
+                        VALUES (?, ?, '', ?, ?, ?, ?, 99)
+                    ");
+                    $stmt->execute([$pointId, $photoPath, $captionNl, $captionNl, $captionNl, $captionNl]);
+                }
+
+                if ($hasUpload) {
+                    $temporaryPath = $upload['tmp_name'];
+                    if (!move_uploaded_file($temporaryPath, $uploadedImageTarget)) {
+                        throw new RuntimeException('Het uploadbestand kon niet worden opgeslagen.');
+                    }
+                    $uploadedImageMoved = true;
+
+                    $photoPath = 'assets/images/' . $uploadedImageName;
+                    $uploadCaption = pathinfo(basename((string)($upload['name'] ?? '')), PATHINFO_FILENAME);
+                    $captionNl = $captionNl !== '' ? $captionNl : $uploadCaption;
+                    $stmt = $db->prepare("
+                        INSERT INTO media_items (route_point_id, image_path, archive_url, caption_nl, caption_en, alt_text_nl, alt_text_en, sort_order)
+                        VALUES (?, ?, '', ?, ?, ?, ?, 99)
+                    ");
+                    $stmt->execute([$pointId, $photoPath, $captionNl, $captionNl, $captionNl, $captionNl]);
+                }
+
+                // Handle Photo Deletion if requested
+                if (!empty($_POST['delete_media_id'])) {
+                    $delMediaId = (int)$_POST['delete_media_id'];
+                    $stmt = $db->prepare("DELETE FROM media_items WHERE id = ? AND route_point_id = ?");
+                    $stmt->execute([$delMediaId, $pointId]);
+                }
+
+                if (!$db->commit()) {
+                    throw new RuntimeException('De wijzigingen konden niet definitief worden opgeslagen.');
+                }
+                header("Location: point-edit.php?id=$pointId&msg=saved");
+                exit;
+            } catch (Throwable $exception) {
+                if ($db->inTransaction()) {
+                    $db->rollBack();
+                }
+                if ($uploadedImageMoved && is_file($uploadedImageTarget) && !unlink($uploadedImageTarget)) {
+                    error_log('Kon de mislukte foto-upload niet opruimen: ' . $uploadedImageTarget);
+                }
+                error_log('Opslaan van routepunt of foto mislukt: ' . $exception->getMessage());
+                $error = 'Het routepunt of de foto kon niet worden opgeslagen. Controleer de invoer en probeer het opnieuw.';
             }
-
-            // Handle Photo Deletion if requested
-            if (!empty($_POST['delete_media_id'])) {
-                $delMediaId = (int)$_POST['delete_media_id'];
-                $stmt = $db->prepare("DELETE FROM media_items WHERE id = ? AND route_point_id = ?");
-                $stmt->execute([$delMediaId, $pointId]);
-            }
-
-            header("Location: point-edit.php?id=$pointId&msg=saved");
-            exit;
         }
     }
 }
@@ -265,7 +348,7 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="point-edit.php<?= $isEdit ? '?id=' . $id : '' ?>">
+            <form method="POST" enctype="multipart/form-data" action="point-edit.php<?= $isEdit ? '?id=' . $id : '' ?>">
                 <input type="hidden" name="csrf_token" value="<?= e(getCsrfToken()) ?>">
 
                 <div class="form-grid">
@@ -384,10 +467,11 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                     <!-- Foto Toevoegen -->
                     <div style="background: #f7f6f2; border: 1px dashed var(--hua-gold); border-radius: var(--hua-radius); padding: 18px;">
                         <h4 style="color: var(--hua-purple); margin-bottom: 10px;">Extra Archieffoto Koppelen</h4>
+                        <p style="margin-bottom: 12px;">Kies een bestaande HUA-foto of selecteer een eigen foto vanaf je computer.</p>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>Kies een gedownloade HUA archieffoto</label>
-                                <select name="add_photo_file" class="form-control">
+                                <label for="add_photo_file">Kies een bestaande HUA-archieffoto</label>
+                                <select id="add_photo_file" name="add_photo_file" class="form-control">
                                     <option value="">-- Selecteer afbeelding --</option>
                                     <?php foreach ($allImages as $imgPath): ?>
                                         <?php $fn = basename($imgPath); ?>
@@ -396,16 +480,13 @@ $allImages = glob(__DIR__ . '/../assets/images/*.jpg');
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label for="add_photo_upload">Kies een foto vanaf je computer</label>
+                                <input type="file" id="add_photo_upload" name="add_photo_upload" class="form-control" accept="image/*">
+                                <small>Ondersteunde formaten: JPEG, PNG, GIF, WebP, BMP en AVIF.</small>
+                            </div>
+                            <div class="form-group">
                                 <label>Onderschrift (Nederlands)</label>
                                 <input type="text" name="add_photo_caption" class="form-control" placeholder="Bijv. Gezicht op de Maartensbrug met Dom">
-                            </div>
-                            <div class="form-group">
-                                <label>Toegankelijke Alt-tekst (voor schermlezers)</label>
-                                <input type="text" name="add_photo_alt" class="form-control" placeholder="Beschrijving wat er op de foto te zien is">
-                            </div>
-                            <div class="form-group">
-                                <label>Officiële HUA Beeldbank URL (optioneel)</label>
-                                <input type="url" name="add_photo_url" class="form-control" placeholder="https://hetutrechtsarchief.nl/beeld/...">
                             </div>
                         </div>
                     </div>

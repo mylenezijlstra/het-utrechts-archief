@@ -22,7 +22,7 @@ Interactieve webapplicatie en Content Management Systeem (CMS) voor **Het Utrech
 - Eenvoudig en zonder technische voorkennis te bedienen door medewerkers van Het Utrechts Archief.
 - **Dashboard:** Overzicht van alle routepunten langs de gracht.
 - **Routepunt beheer:** Bewerken van code, volgorde, videotijd (start/eind in seconden), coördinaten en meertalige teksten (NL/EN).
-- **Archiefbeelden beheer:** Foto's koppelen, alt-teksten, onderschriften en beeldbanklinks toevoegen of verwijderen.
+- **Archiefbeelden beheer:** Bestaande HUA-foto's koppelen of eigen foto's uploaden, onderschriften beheren en foto's verwijderen.
 - **Teksten & Colofon:** Aanpassen van de start-pop-up uitleg en colofontekst zonder code aan te raken.
 - **Beveiliging:** Inlogsysteem met `password_hash` (bcrypt), sessiebeveiliging en CSRF-tokens.
 
