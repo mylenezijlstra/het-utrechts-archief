@@ -7,7 +7,7 @@ Interactieve webapplicatie en Content Management Systeem (CMS) voor **Het Utrech
 ## Inhoud & Functies
 
 ### 1. Bezoekersapplicatie (`index.php`)
-- **Historische bootopname 1929:** De filmopname vanaf een varende boot over de Oudegracht (traject Gaardbrug t/m Stadhuisbrug) vormt het kloppend hart van de ervaring.
+- **Historische bootopname 1929:** De filmopname vanaf een varende boot over de Oudegracht (traject Gaardbrug t/m Stadhuisbrug) vormt het kloppend hart van de ervaring, met bediening voor volledig scherm.
 - **Interactieve kaart (Leaflet.js):** Loopt live mee met de video. Een bewegend bootje toont realtime de positie op de gracht.
 - **Klikken om te varen:** Tik op een marker op de kaart of op de mini-map onderaan om direct naar dat punt te spoelen (ffwd/rewind).
 - **Touch- & Digibord-optimalisatie:** Grote aanraakvlakken (minimaal 48×48 px), horizontale swipe-gesture over de video om door de tijd te scrubben.

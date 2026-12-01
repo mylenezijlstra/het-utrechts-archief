@@ -87,7 +87,7 @@ $db = getDB();
                     <p>Uw browser ondersteunt deze HTML5 video niet. Bezoek Het Utrechts Archief om de filmopname te bekijken.</p>
                 </video>
 
-                <!-- Bedieningsbalk (alleen Play/Pauze) -->
+                <!-- Videobediening -->
                 <div class="video-controls-bar">
                     <div class="video-buttons-row">
                         <div class="controls-left">
@@ -95,6 +95,16 @@ $db = getDB();
                                 <span id="play-icon" class="play-icon-wrap" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                                 </span>
+                            </button>
+                        </div>
+                        <div class="controls-right">
+                            <button id="btn-fullscreen" class="btn-video-ctrl btn-fullscreen" type="button" aria-label="Volledig scherm" title="Volledig scherm">
+                                <svg class="fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3" />
+                                </svg>
+                                <svg class="fullscreen-exit-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5" />
+                                </svg>
                             </button>
                         </div>
                     </div>

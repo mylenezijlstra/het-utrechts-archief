@@ -40,6 +40,7 @@ class HuaApp {
 
         // 5. Setup Video Events & Touch Gestures
         this.setupVideoEvents();
+        this.setupFullscreenControls();
         this.setupTouchGestures();
 
         // 6. Setup UI Event Listeners (Lang, Modals, Quiz)
@@ -375,6 +376,47 @@ class HuaApp {
         } else {
             this.video.pause();
         }
+    }
+
+    setupFullscreenControls() {
+        const card = document.getElementById('video-card');
+        const button = document.getElementById('btn-fullscreen');
+        if (!card || !this.video || !button) return;
+
+        const updateFullscreenState = () => {
+            const isFullscreen = document.fullscreenElement === card ||
+                document.webkitFullscreenElement === card ||
+                this.video.webkitDisplayingFullscreen;
+            card.classList.toggle('is-fullscreen', Boolean(isFullscreen));
+            button.setAttribute('aria-label', isFullscreen ? 'Volledig scherm verlaten' : 'Volledig scherm');
+            button.setAttribute('title', isFullscreen ? 'Volledig scherm verlaten' : 'Volledig scherm');
+        };
+
+        button.addEventListener('click', async () => {
+            try {
+                if (document.fullscreenElement === card || document.webkitFullscreenElement === card) {
+                    if (document.exitFullscreen) {
+                        await document.exitFullscreen();
+                    } else if (typeof document.webkitExitFullscreen === 'function') {
+                        document.webkitExitFullscreen();
+                    }
+                } else if (typeof card.requestFullscreen === 'function') {
+                    await card.requestFullscreen();
+                } else if (typeof this.video.webkitEnterFullscreen === 'function') {
+                    this.video.webkitEnterFullscreen();
+                } else {
+                    console.error('Volledig scherm wordt niet ondersteund door deze browser.');
+                }
+            } catch (error) {
+                console.error('Kon de video niet op volledig scherm openen:', error);
+            }
+        });
+
+        document.addEventListener('fullscreenchange', updateFullscreenState);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenState);
+        this.video.addEventListener('webkitbeginfullscreen', updateFullscreenState);
+        this.video.addEventListener('webkitendfullscreen', updateFullscreenState);
+        updateFullscreenState();
     }
 
     setupTouchGestures() {
